@@ -1,0 +1,377 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ══ List ══ -->
+        <record id="parc_vehicule_list" model="ir.ui.view">
+            <field name="name">parc.vehicule.list</field>
+            <field name="model">parc.vehicule</field>
+            <field name="arch" type="xml">
+                <tree string="Véhicules"
+                      decoration-success="etat == 'disponible'"
+                      decoration-warning="etat == 'affecte'"
+                      decoration-info="etat == 'en_entretien'"
+                      decoration-danger="etat == 'hors_service'"
+                      decoration-muted="etat == 'reforme'">
+                    <field name="name" string="Immatriculation"/>
+                    <field name="marque"/>
+                    <field name="modele"/>
+                    <field name="annee_fabrication"/>
+                    <field name="categorie_id"/>
+                    <field name="direction_id"/>
+                    <field name="etat" widget="badge"
+                           decoration-success="etat == 'disponible'"
+                           decoration-warning="etat == 'affecte'"
+                           decoration-info="etat == 'en_entretien'"
+                           decoration-danger="etat == 'hors_service'"
+                           decoration-muted="etat == 'reforme'"/>
+                    <field name="chauffeur_actuel_id"/>
+                    <field name="kilometrage_actuel" string="Km"/>
+                    <field name="type_carburant" optional="hide"/>
+                    <field name="date_acquisition" optional="hide"/>
+                    <field name="cout_total_global" optional="hide" string="Coût Total (DZD)"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ══ Form ══ -->
+        <record id="parc_vehicule_form" model="ir.ui.view">
+            <field name="name">parc.vehicule.form</field>
+            <field name="model">parc.vehicule</field>
+            <field name="arch" type="xml">
+                <form string="Véhicule">
+                    <header>
+                        <field name="etat" widget="statusbar"
+                               statusbar_visible="disponible,affecte,en_entretien,hors_service"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_affectations"
+                                    type="object" class="oe_stat_button"
+                                    icon="fa-exchange">
+                                <field name="affectation_count" widget="statinfo"
+                                       string="Affectations"/>
+                            </button>
+                            <button name="action_view_entretiens"
+                                    type="object" class="oe_stat_button"
+                                    icon="fa-wrench">
+                                <field name="entretien_count" widget="statinfo"
+                                       string="Entretiens"/>
+                            </button>
+                            <button name="action_view_consommations"
+                                    type="object" class="oe_stat_button"
+                                    icon="fa-tint">
+                                <field name="consommation_count" widget="statinfo"
+                                       string="Carburant"/>
+                            </button>
+                            <button name="action_view_assurances"
+                                    type="object" class="oe_stat_button"
+                                    icon="fa-shield">
+                                <field name="assurance_count" widget="statinfo"
+                                       string="Assurances"/>
+                            </button>
+                            <button name="action_view_visites"
+                                    type="object" class="oe_stat_button"
+                                    icon="fa-check-circle">
+                                <field name="visite_technique_count" widget="statinfo"
+                                       string="Visites Tech."/>
+                            </button>
+                            <button name="action_view_sinistres"
+                                    type="object" class="oe_stat_button"
+                                    icon="fa-exclamation-triangle">
+                                <field name="sinistre_count" widget="statinfo"
+                                       string="Sinistres"/>
+                            </button>
+                        </div>
+                        <field name="image" widget="image"
+                               class="oe_avatar" options="{'preview_image': 'image'}"/>
+                        <div class="oe_title">
+                            <label for="name" string="Immatriculation"/>
+                            <h1>
+                                <field name="name" placeholder="Ex: 16-12345-16"/>
+                            </h1>
+                            <h3>
+                                <field name="marque" placeholder="Marque"/>
+                                <field name="modele" placeholder="Modèle"/>
+                            </h3>
+                            <field name="reference" readonly="1"/>
+                        </div>
+                        <notebook>
+                            <page string="Informations Générales" name="general">
+                                <group>
+                                    <group string="Classification">
+                                        <field name="categorie_id"/>
+                                        <field name="direction_id"/>
+                                        <field name="annee_fabrication"/>
+                                        <field name="couleur"/>
+                                        <field name="type_carburant"/>
+                                        <field name="nombre_places"/>
+                                        <field name="puissance_cv"/>
+                                    </group>
+                                    <group string="Acquisition &amp; État">
+                                        <field name="numero_chassis"/>
+                                        <field name="numero_carte_grise"/>
+                                        <field name="date_acquisition"/>
+                                        <field name="date_mise_en_service"/>
+                                        <field name="valeur_acquisition"
+                                               string="Valeur d'Acquisition (DZD)"/>
+                                        <field name="kilometrage_actuel"/>
+                                        <field name="chauffeur_actuel_id" readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Affectations" name="affectations">
+                                <field name="affectation_ids" mode="tree"
+                                       context="{'default_vehicule_id': active_id}">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="type_affectation"/>
+                                        <field name="chauffeur_id"/>
+                                        <field name="direction_id"/>
+                                        <field name="date_debut"/>
+                                        <field name="date_fin"/>
+                                        <field name="etat" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Entretiens" name="entretiens">
+                                <field name="entretien_ids" mode="tree"
+                                       context="{'default_vehicule_id': active_id}">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="type_entretien"/>
+                                        <field name="nature_entretien"/>
+                                        <field name="date_entretien"/>
+                                        <field name="cout_total" string="Coût (DZD)"/>
+                                        <field name="fournisseur_id"/>
+                                        <field name="etat" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Consommations" name="consommations">
+                                <field name="consommation_ids" mode="tree"
+                                       context="{'default_vehicule_id': active_id}">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="date_consommation"/>
+                                        <field name="volume_litres"/>
+                                        <field name="prix_litre"/>
+                                        <field name="cout_total" string="Coût (DZD)"/>
+                                        <field name="kilometrage_apres" string="Km Après"/>
+                                        <field name="consommation_aux_100" string="L/100km"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Assurances" name="assurances">
+                                <field name="assurance_ids" mode="tree"
+                                       context="{'default_vehicule_id': active_id}">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="compagnie_assurance"/>
+                                        <field name="type_assurance"/>
+                                        <field name="date_debut"/>
+                                        <field name="date_expiration"/>
+                                        <field name="prime_annuelle" string="Prime (DZD)"/>
+                                        <field name="etat" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Visites Techniques" name="visites">
+                                <field name="visite_technique_ids" mode="tree"
+                                       context="{'default_vehicule_id': active_id}">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="date_visite"/>
+                                        <field name="date_prochaine_visite"/>
+                                        <field name="organisme_controle"/>
+                                        <field name="resultat" widget="badge"/>
+                                        <field name="cout" string="Coût (DZD)"/>
+                                        <field name="etat" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Sinistres" name="sinistres">
+                                <field name="sinistre_ids" mode="tree"
+                                       context="{'default_vehicule_id': active_id}">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="date_sinistre"/>
+                                        <field name="type_sinistre"/>
+                                        <field name="gravite" widget="badge"/>
+                                        <field name="cout_reparation" string="Coût (DZD)"/>
+                                        <field name="etat" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Coûts Résumé" name="couts">
+                                <group string="Détail des Coûts d'Exploitation">
+                                    <group>
+                                        <field name="cout_total_entretiens"
+                                               readonly="1" string="Total Entretiens (DZD)"/>
+                                        <field name="cout_total_carburant"
+                                               readonly="1" string="Total Carburant (DZD)"/>
+                                        <field name="cout_total_assurances"
+                                               readonly="1" string="Total Assurances (DZD)"/>
+                                    </group>
+                                    <group>
+                                        <field name="cout_total_global"
+                                               readonly="1" string="COÛT TOTAL GLOBAL (DZD)"/>
+                                        <field name="prochaine_visite_date"
+                                               readonly="1" string="Prochaine Visite Technique"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Notes" name="notes">
+                                <field name="notes" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- ══ Kanban ══ -->
+        <record id="parc_vehicule_kanban" model="ir.ui.view">
+            <field name="name">parc.vehicule.kanban</field>
+            <field name="model">parc.vehicule</field>
+            <field name="arch" type="xml">
+                <kanban string="Véhicules" group_by="etat"
+                        default_group_by="etat">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="marque"/>
+                    <field name="modele"/>
+                    <field name="etat"/>
+                    <field name="image"/>
+                    <field name="chauffeur_actuel_id"/>
+                    <field name="kilometrage_actuel"/>
+                    <field name="categorie_id"/>
+                    <field name="direction_id"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="o_kanban_image">
+                                    <img t-att-src="kanban_image('parc.vehicule', 'image', record.id.raw_value)"
+                                         alt="Véhicule" class="o_image_64_contain"/>
+                                </div>
+                                <div class="oe_kanban_details">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="name"/>
+                                    </strong>
+                                    <div>
+                                        <field name="marque"/>
+                                        <t t-esc="' '"/>
+                                        <field name="modele"/>
+                                    </div>
+                                    <div t-if="record.categorie_id.value">
+                                        <i class="fa fa-tag me-1"/>
+                                        <field name="categorie_id"/>
+                                    </div>
+                                    <div t-if="typeof record.chauffeur_actuel_id !== 'undefined' &amp;&amp; record.chauffeur_actuel_id.value">
+                                        <i class="fa fa-user me-1"/>
+                                        <field name="chauffeur_actuel_id"/>
+                                    </div>
+                                    <div>
+                                        <i class="fa fa-tachometer me-1"/>
+                                        <field name="kilometrage_actuel"/> km
+                                    </div>
+                                    <div class="o_kanban_tags_section mt-1">
+                                        <span class="badge rounded-pill"
+                                              t-attf-class="#{record.etat.raw_value == 'disponible' ? 'text-bg-success' : record.etat.raw_value == 'affecte' ? 'text-bg-warning' : record.etat.raw_value == 'en_entretien' ? 'text-bg-info' : 'text-bg-danger'}">
+                                            <field name="etat"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- ══ Graph ══ -->
+        <record id="parc_vehicule_graph" model="ir.ui.view">
+            <field name="name">parc.vehicule.graph</field>
+            <field name="model">parc.vehicule</field>
+            <field name="arch" type="xml">
+                <graph string="Véhicules par État" type="bar">
+                    <field name="etat"/>
+                    <field name="cout_total_global" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- ══ Pivot ══ -->
+        <record id="parc_vehicule_pivot" model="ir.ui.view">
+            <field name="name">parc.vehicule.pivot</field>
+            <field name="model">parc.vehicule</field>
+            <field name="arch" type="xml">
+                <pivot string="Coûts par Catégorie">
+                    <field name="categorie_id" type="row"/>
+                    <field name="etat" type="col"/>
+                    <field name="cout_total_global" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- ══ Search ══ -->
+        <record id="parc_vehicule_search" model="ir.ui.view">
+            <field name="name">parc.vehicule.search</field>
+            <field name="model">parc.vehicule</field>
+            <field name="arch" type="xml">
+                <search string="Véhicules">
+                    <field name="name" string="Immatriculation"/>
+                    <field name="marque"/>
+                    <field name="modele"/>
+                    <field name="numero_chassis"/>
+                    <field name="chauffeur_actuel_id"/>
+                    <separator/>
+                    <filter string="Disponibles" name="filter_disponible"
+                            domain="[('etat','=','disponible')]"/>
+                    <filter string="Affectés" name="filter_affecte"
+                            domain="[('etat','=','affecte')]"/>
+                    <filter string="En Entretien" name="filter_entretien"
+                            domain="[('etat','=','en_entretien')]"/>
+                    <filter string="Hors Service" name="filter_hs"
+                            domain="[('etat','=','hors_service')]"/>
+                    <filter string="Réformés" name="filter_reforme"
+                            domain="[('etat','=','reforme')]"/>
+                    <separator/>
+                    <filter string="Archivés" name="filter_archived"
+                            domain="[('active','=',False)]"/>
+                    <group string="Regrouper par">
+                        <filter string="Catégorie" name="group_categorie"
+                                context="{'group_by': 'categorie_id'}"/>
+                        <filter string="Direction" name="group_direction"
+                                context="{'group_by': 'direction_id'}"/>
+                        <filter string="Type Carburant" name="group_carburant"
+                                context="{'group_by': 'type_carburant'}"/>
+                        <filter string="État" name="group_etat"
+                                context="{'group_by': 'etat'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ══ Action ══ -->
+        <record id="action_parc_vehicule" model="ir.actions.act_window">
+            <field name="name">Véhicules</field>
+            <field name="res_model">parc.vehicule</field>
+            <field name="view_mode">tree,kanban,form,graph,pivot</field>
+            <field name="search_view_id" ref="parc_vehicule_search"/>
+            <field name="context">{'search_default_filter_disponible': 0}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Enregistrer votre premier véhicule
+                </p>
+                <p>Commencez par ajouter les véhicules de votre parc automobile.</p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

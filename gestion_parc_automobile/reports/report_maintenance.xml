@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ══ Action Rapport ══ -->
+        <record id="action_report_entretien" model="ir.actions.report">
+            <field name="name">Rapport d'Entretien</field>
+            <field name="model">parc.entretien</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">gestion_parc_automobile.report_entretien_template</field>
+            <field name="report_file">gestion_parc_automobile.report_entretien_template</field>
+            <field name="binding_model_id" ref="model_parc_entretien"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="base.paperformat_euro"/>
+        </record>
+
+        <!-- ══ Template QWeb ══ -->
+        <template id="report_entretien_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <!-- En-tête -->
+                            <div class="text-center mb-4">
+                                <h2 class="text-primary">RAPPORT D'ENTRETIEN</h2>
+                                <h4><t t-esc="doc.name"/></h4>
+                                <hr class="border-primary"/>
+                            </div>
+
+                            <!-- Informations générales -->
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-primary">
+                                            <tr><th colspan="2">VÉHICULE</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-bold">Immatriculation</td>
+                                                <td><t t-esc="doc.vehicule_id.name"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Marque / Modèle</td>
+                                                <td>
+                                                    <t t-esc="doc.vehicule_id.marque"/>
+                                                    <t t-esc="' '"/>
+                                                    <t t-esc="doc.vehicule_id.modele"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Kilométrage Entretien</td>
+                                                <td>
+                                                    <t t-esc="'{:,.0f}'.format(doc.kilometrage_entretien)"/> km
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-6">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-primary">
+                                            <tr><th colspan="2">ENTRETIEN</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-bold">Type</td>
+                                                <td><t t-esc="doc.type_entretien"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Nature</td>
+                                                <td><t t-esc="doc.nature_entretien"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Date</td>
+                                                <td><t t-esc="doc.date_entretien"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Prochain entretien</td>
+                                                <td><t t-esc="doc.date_prochaine_entretien or '—'"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Garage / Fournisseur</td>
+                                                <td><t t-esc="doc.fournisseur_id.name or '—'"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">N° Facture</td>
+                                                <td><t t-esc="doc.numero_facture or '—'"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">État</td>
+                                                <td><t t-esc="doc.etat"/></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Description -->
+                            <div class="mb-3">
+                                <h5 class="text-primary">Description des Travaux</h5>
+                                <div class="border p-2 bg-light">
+                                    <t t-esc="doc.description"/>
+                                </div>
+                            </div>
+
+                            <!-- Pièces de rechange -->
+                            <t t-if="doc.piece_ids">
+                                <div class="mb-3">
+                                    <h5 class="text-primary">Pièces de Rechange Utilisées</h5>
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-secondary">
+                                            <tr>
+                                                <th>Désignation</th>
+                                                <th>Référence</th>
+                                                <th class="text-end">Qté</th>
+                                                <th class="text-end">P.U. (DZD)</th>
+                                                <th class="text-end">Montant (DZD)</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <t t-foreach="doc.piece_ids" t-as="piece">
+                                                <tr>
+                                                    <td><t t-esc="piece.name"/></td>
+                                                    <td><t t-esc="piece.reference_piece or '—'"/></td>
+                                                    <td class="text-end"><t t-esc="piece.quantite"/></td>
+                                                    <td class="text-end">
+                                                        <t t-esc="'{:,.2f}'.format(piece.prix_unitaire)"/>
+                                                    </td>
+                                                    <td class="text-end">
+                                                        <t t-esc="'{:,.2f}'.format(piece.montant)"/>
+                                                    </td>
+                                                </tr>
+                                            </t>
+                                        </tbody>
+                                        <tfoot>
+                                            <tr class="table-warning">
+                                                <th colspan="4">Total Pièces</th>
+                                                <th class="text-end">
+                                                    <t t-esc="'{:,.2f}'.format(doc.cout_pieces)"/> DZD
+                                                </th>
+                                            </tr>
+                                        </tfoot>
+                                    </table>
+                                </div>
+                            </t>
+
+                            <!-- Récapitulatif des coûts -->
+                            <div class="row mb-3">
+                                <div class="col-6 offset-6">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-primary">
+                                            <tr><th colspan="2">RÉCAPITULATIF COÛTS</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td>Main d'Œuvre</td>
+                                                <td class="text-end">
+                                                    <t t-esc="'{:,.2f}'.format(doc.cout_main_oeuvre)"/> DZD
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td>Pièces de Rechange</td>
+                                                <td class="text-end">
+                                                    <t t-esc="'{:,.2f}'.format(doc.cout_pieces)"/> DZD
+                                                </td>
+                                            </tr>
+                                            <tr class="table-warning fw-bold">
+                                                <td>TOTAL ENTRETIEN</td>
+                                                <td class="text-end">
+                                                    <t t-esc="'{:,.2f}'.format(doc.cout_total)"/> DZD
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Signatures -->
+                            <div class="row mt-5">
+                                <div class="col-4 text-center">
+                                    <p>Le Chef Mécanicien</p>
+                                    <br/><br/>
+                                    <p>____________________</p>
+                                </div>
+                                <div class="col-4 text-center">
+                                    <p>Le Responsable Parc</p>
+                                    <br/><br/>
+                                    <p>____________________</p>
+                                </div>
+                                <div class="col-4 text-center">
+                                    <p>La Direction</p>
+                                    <br/><br/>
+                                    <p>____________________</p>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>

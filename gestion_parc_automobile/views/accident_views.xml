@@ -1,0 +1,196 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ══ List ══ -->
+        <record id="parc_sinistre_list" model="ir.ui.view">
+            <field name="name">parc.sinistre.list</field>
+            <field name="model">parc.sinistre</field>
+            <field name="arch" type="xml">
+                <tree string="Sinistres &amp; Incidents"
+                      decoration-danger="gravite == 'perte_totale'"
+                      decoration-warning="gravite == 'majeur'">
+                    <field name="name"/>
+                    <field name="vehicule_id"/>
+                    <field name="chauffeur_id"/>
+                    <field name="date_sinistre"/>
+                    <field name="lieu_sinistre"/>
+                    <field name="type_sinistre"/>
+                    <field name="gravite" widget="badge"
+                           decoration-warning="gravite == 'mineur'"
+                           decoration-danger="gravite in ('majeur','perte_totale')"/>
+                    <field name="cout_reparation" string="Coût Réparation (DZD)"/>
+                    <field name="montant_indemnisation" string="Indemnisation (DZD)"/>
+                    <field name="solde_a_charge" string="À Charge (DZD)"/>
+                    <field name="etat" widget="badge"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ══ Form ══ -->
+        <record id="parc_sinistre_form" model="ir.ui.view">
+            <field name="name">parc.sinistre.form</field>
+            <field name="model">parc.sinistre</field>
+            <field name="arch" type="xml">
+                <form string="Sinistre / Incident">
+                    <header>
+                        <button name="action_en_cours" string="Mettre en Traitement"
+                                type="object" class="btn-primary"
+                                attrs="{'invisible': [('etat', '!=', 'declare')]}"/>
+                        <button name="action_indemniser" string="Indemnisé"
+                                type="object" class="btn-success"
+                                attrs="{'invisible': [('etat', '!=', 'en_cours')]}"/>
+                        <button name="action_clore" string="Clore"
+                                type="object" class="btn-secondary"
+                                attrs="{'invisible': [('etat', 'in', ['clos', 'sans_suite'])]}"/>
+                        <field name="etat" widget="statusbar"
+                               statusbar_visible="declare,en_cours,indemnise,clos"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Identification du Sinistre">
+                                <field name="vehicule_id"/>
+                                <field name="chauffeur_id"/>
+                                <field name="assurance_id"/>
+                                <field name="date_sinistre"/>
+                                <field name="lieu_sinistre"/>
+                                <field name="type_sinistre"/>
+                                <field name="gravite"/>
+                            </group>
+                            <group string="Déclaration">
+                                <field name="numero_declaration"/>
+                                <field name="date_declaration"/>
+                                <field name="tiers_impliques"/>
+                                <field name="nombre_blesses"
+                                       attrs="{'invisible': [('tiers_impliques', '=', False)]}"/>
+                            </group>
+                        </group>
+                        <group string="Description">
+                            <field name="description" nolabel="1"
+                                   placeholder="Décrire le sinistre en détail..."/>
+                        </group>
+                        <group string="Aspect Financier">
+                            <group>
+                                <field name="cout_reparation"
+                                       string="Coût de Réparation (DZD)"/>
+                                <field name="montant_indemnisation"
+                                       string="Montant Indemnisation (DZD)"/>
+                                <field name="solde_a_charge" readonly="1"
+                                       string="Solde à Charge Entreprise (DZD)"/>
+                            </group>
+                        </group>
+                        <group string="Observations">
+                            <field name="observations" nolabel="1"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- ══ Kanban ══ -->
+        <record id="parc_sinistre_kanban" model="ir.ui.view">
+            <field name="name">parc.sinistre.kanban</field>
+            <field name="model">parc.sinistre</field>
+            <field name="arch" type="xml">
+                <kanban string="Sinistres" default_group_by="etat">
+                    <field name="name"/>
+                    <field name="vehicule_id"/>
+                    <field name="type_sinistre"/>
+                    <field name="gravite"/>
+                    <field name="date_sinistre"/>
+                    <field name="etat"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="oe_kanban_details">
+                                    <strong><field name="name"/></strong>
+                                    <div><i class="fa fa-car me-1"/><field name="vehicule_id"/></div>
+                                    <div><i class="fa fa-exclamation-triangle me-1"/><field name="type_sinistre"/></div>
+                                    <div><i class="fa fa-calendar me-1"/><field name="date_sinistre"/></div>
+                                    <div class="o_kanban_tags_section mt-1">
+                                        <span class="badge rounded-pill"
+                                              t-attf-class="#{record.gravite.raw_value == 'mineur' ? 'text-bg-warning' : record.gravite.raw_value == 'majeur' ? 'text-bg-danger' : 'text-bg-dark'}">
+                                            <field name="gravite"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- ══ Graph ══ -->
+        <record id="parc_sinistre_graph" model="ir.ui.view">
+            <field name="name">parc.sinistre.graph</field>
+            <field name="model">parc.sinistre</field>
+            <field name="arch" type="xml">
+                <graph string="Coûts des Sinistres" type="bar">
+                    <field name="type_sinistre"/>
+                    <field name="cout_reparation" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- ══ Search ══ -->
+        <record id="parc_sinistre_search" model="ir.ui.view">
+            <field name="name">parc.sinistre.search</field>
+            <field name="model">parc.sinistre</field>
+            <field name="arch" type="xml">
+                <search string="Sinistres">
+                    <field name="name"/>
+                    <field name="vehicule_id"/>
+                    <field name="chauffeur_id"/>
+                    <separator/>
+                    <filter string="Déclarés" name="filter_declare"
+                            domain="[('etat','=','declare')]"/>
+                    <filter string="En Cours" name="filter_en_cours"
+                            domain="[('etat','=','en_cours')]"/>
+                    <filter string="Indemnisés" name="filter_indemnise"
+                            domain="[('etat','=','indemnise')]"/>
+                    <filter string="Clos" name="filter_clos"
+                            domain="[('etat','=','clos')]"/>
+                    <separator/>
+                    <filter string="Perte Totale" name="filter_perte"
+                            domain="[('gravite','=','perte_totale')]"/>
+                    <group string="Regrouper par">
+                        <filter string="Véhicule" name="group_vehicule"
+                                context="{'group_by': 'vehicule_id'}"/>
+                        <filter string="Type" name="group_type"
+                                context="{'group_by': 'type_sinistre'}"/>
+                        <filter string="Gravité" name="group_gravite"
+                                context="{'group_by': 'gravite'}"/>
+                        <filter string="État" name="group_etat"
+                                context="{'group_by': 'etat'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ══ Action ══ -->
+        <record id="action_parc_sinistre" model="ir.actions.act_window">
+            <field name="name">Sinistres &amp; Incidents</field>
+            <field name="res_model">parc.sinistre</field>
+            <field name="view_mode">tree,kanban,form,graph</field>
+            <field name="search_view_id" ref="parc_sinistre_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Déclarer un sinistre ou incident
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

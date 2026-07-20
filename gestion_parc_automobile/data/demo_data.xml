@@ -1,0 +1,350 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ══ Catégories ══ -->
+        <record id="categorie_vl" model="parc.categorie.vehicule">
+            <field name="name">Véhicules Légers</field>
+            <field name="code">VL</field>
+            <field name="description">Voitures de tourisme et véhicules légers</field>
+        </record>
+        <record id="categorie_vu" model="parc.categorie.vehicule">
+            <field name="name">Véhicules Utilitaires</field>
+            <field name="code">VU</field>
+            <field name="description">Camionnettes, fourgons et véhicules de charge</field>
+        </record>
+
+        <!-- ══ Directions ══ -->
+        <record id="direction_dg" model="parc.direction">
+            <field name="name">Direction Générale</field>
+            <field name="code">DG</field>
+            <field name="telephone">+213 21 00 00 01</field>
+            <field name="email">dg@entreprise.dz</field>
+        </record>
+        <record id="direction_dt" model="parc.direction">
+            <field name="name">Direction Technique</field>
+            <field name="code">DT</field>
+            <field name="telephone">+213 21 00 00 02</field>
+            <field name="email">dt@entreprise.dz</field>
+        </record>
+        <record id="direction_dc" model="parc.direction">
+            <field name="name">Direction Commerciale</field>
+            <field name="code">DC</field>
+            <field name="telephone">+213 21 00 00 03</field>
+            <field name="email">dc@entreprise.dz</field>
+        </record>
+
+        <!-- ══ Fournisseurs ══ -->
+        <record id="fournisseur_garage_central" model="parc.fournisseur">
+            <field name="name">Garage Central Auto</field>
+            <field name="type_fournisseur">garage</field>
+            <field name="adresse">12, Rue des Artisans, Zone Industrielle</field>
+            <field name="ville">Alger</field>
+            <field name="telephone">+213 21 55 44 33</field>
+            <field name="contact_principal">M. Rachid Benameur</field>
+        </record>
+        <record id="fournisseur_alliance" model="parc.fournisseur">
+            <field name="name">Alliance Assurances</field>
+            <field name="type_fournisseur">assureur</field>
+            <field name="adresse">45, Boulevard Mohamed V</field>
+            <field name="ville">Alger</field>
+            <field name="telephone">+213 21 73 82 91</field>
+            <field name="contact_principal">Mme Sonia Kermiche</field>
+        </record>
+        <record id="fournisseur_naftal" model="parc.fournisseur">
+            <field name="name">Naftal – Station Service Hussein Dey</field>
+            <field name="type_fournisseur">carburant</field>
+            <field name="adresse">Route Nationale N°5, Hussein Dey</field>
+            <field name="ville">Alger</field>
+            <field name="telephone">+213 21 77 00 11</field>
+        </record>
+
+        <!-- ══ Véhicules ══ -->
+        <record id="vehicule_001" model="parc.vehicule">
+            <field name="name">16-12345-16</field>
+            <field name="marque">Renault</field>
+            <field name="modele">Symbol</field>
+            <field name="annee_fabrication">2020</field>
+            <field name="couleur">Blanc</field>
+            <field name="type_carburant">diesel</field>
+            <field name="kilometrage_actuel">45000</field>
+            <field name="etat">disponible</field>
+            <field name="categorie_id" ref="categorie_vl"/>
+            <field name="direction_id" ref="direction_dg"/>
+            <field name="nombre_places">5</field>
+            <field name="date_acquisition">2020-01-15</field>
+            <field name="valeur_acquisition">1850000</field>
+        </record>
+        <record id="vehicule_002" model="parc.vehicule">
+            <field name="name">16-67890-16</field>
+            <field name="marque">Toyota</field>
+            <field name="modele">Hilux</field>
+            <field name="annee_fabrication">2019</field>
+            <field name="couleur">Gris Métallisé</field>
+            <field name="type_carburant">diesel</field>
+            <field name="kilometrage_actuel">78000</field>
+            <field name="etat">affecte</field>
+            <field name="categorie_id" ref="categorie_vu"/>
+            <field name="direction_id" ref="direction_dt"/>
+            <field name="nombre_places">5</field>
+            <field name="date_acquisition">2019-06-01</field>
+            <field name="valeur_acquisition">3200000</field>
+        </record>
+        <record id="vehicule_003" model="parc.vehicule">
+            <field name="name">16-11111-16</field>
+            <field name="marque">Peugeot</field>
+            <field name="modele">308</field>
+            <field name="annee_fabrication">2021</field>
+            <field name="couleur">Bleu Marine</field>
+            <field name="type_carburant">essence_sp</field>
+            <field name="kilometrage_actuel">25000</field>
+            <field name="etat">affecte</field>
+            <field name="categorie_id" ref="categorie_vl"/>
+            <field name="direction_id" ref="direction_dc"/>
+            <field name="nombre_places">5</field>
+            <field name="date_acquisition">2021-03-10</field>
+            <field name="valeur_acquisition">2400000</field>
+        </record>
+        <record id="vehicule_004" model="parc.vehicule">
+            <field name="name">16-22222-16</field>
+            <field name="marque">Ford</field>
+            <field name="modele">Transit</field>
+            <field name="annee_fabrication">2018</field>
+            <field name="couleur">Blanc</field>
+            <field name="type_carburant">diesel</field>
+            <field name="kilometrage_actuel">120000</field>
+            <field name="etat">en_entretien</field>
+            <field name="categorie_id" ref="categorie_vu"/>
+            <field name="direction_id" ref="direction_dt"/>
+            <field name="nombre_places">3</field>
+            <field name="date_acquisition">2018-09-20</field>
+            <field name="valeur_acquisition">2800000</field>
+        </record>
+
+        <!-- ══ Chauffeurs ══ -->
+        <record id="chauffeur_001" model="parc.chauffeur">
+            <field name="name">Ahmed Benali</field>
+            <field name="matricule_employe">EMP-2018-001</field>
+            <field name="date_naissance">1985-06-15</field>
+            <field name="lieu_naissance">Alger</field>
+            <field name="nationalite">Algérienne</field>
+            <field name="telephone">+213 55 11 22 33</field>
+            <field name="mobile">+213 66 77 88 99</field>
+            <field name="numero_permis">B-12345-ALG</field>
+            <field name="categorie_permis">B</field>
+            <field name="date_obtention_permis">2005-03-20</field>
+            <field name="date_expiration_permis">2026-12-31</field>
+            <field name="etat">actif</field>
+            <field name="direction_id" ref="direction_dg"/>
+            <field name="ville">Alger</field>
+        </record>
+        <record id="chauffeur_002" model="parc.chauffeur">
+            <field name="name">Mohamed Khelifi</field>
+            <field name="matricule_employe">EMP-2015-007</field>
+            <field name="date_naissance">1980-11-28</field>
+            <field name="lieu_naissance">Blida</field>
+            <field name="nationalite">Algérienne</field>
+            <field name="telephone">+213 55 44 55 66</field>
+            <field name="mobile">+213 66 00 11 22</field>
+            <field name="numero_permis">BC-67890-ALG</field>
+            <field name="categorie_permis">BC</field>
+            <field name="date_obtention_permis">2002-07-14</field>
+            <field name="date_expiration_permis">2025-06-30</field>
+            <field name="etat">actif</field>
+            <field name="direction_id" ref="direction_dt"/>
+            <field name="ville">Blida</field>
+        </record>
+        <record id="chauffeur_003" model="parc.chauffeur">
+            <field name="name">Fatima Zouari</field>
+            <field name="matricule_employe">EMP-2020-015</field>
+            <field name="date_naissance">1992-04-05</field>
+            <field name="lieu_naissance">Oran</field>
+            <field name="nationalite">Algérienne</field>
+            <field name="telephone">+213 55 77 88 00</field>
+            <field name="mobile">+213 66 33 44 55</field>
+            <field name="numero_permis">B-54321-ALG</field>
+            <field name="categorie_permis">B</field>
+            <field name="date_obtention_permis">2012-09-10</field>
+            <field name="date_expiration_permis">2027-08-15</field>
+            <field name="etat">actif</field>
+            <field name="direction_id" ref="direction_dc"/>
+            <field name="ville">Oran</field>
+        </record>
+
+        <!-- ══ Affectations ══ -->
+        <record id="affectation_001" model="parc.affectation">
+            <field name="vehicule_id" ref="vehicule_002"/>
+            <field name="chauffeur_id" ref="chauffeur_001"/>
+            <field name="type_affectation">chauffeur</field>
+            <field name="date_debut">2024-01-01</field>
+            <field name="etat">en_cours</field>
+            <field name="motif">Affectation permanente – Direction Technique</field>
+            <field name="kilometrage_depart">70000</field>
+        </record>
+        <record id="affectation_002" model="parc.affectation">
+            <field name="vehicule_id" ref="vehicule_003"/>
+            <field name="chauffeur_id" ref="chauffeur_003"/>
+            <field name="type_affectation">chauffeur</field>
+            <field name="date_debut">2024-02-01</field>
+            <field name="etat">en_cours</field>
+            <field name="motif">Affectation permanente – Direction Commerciale</field>
+            <field name="kilometrage_depart">18000</field>
+        </record>
+
+        <!-- ══ Entretiens ══ -->
+        <record id="entretien_001" model="parc.entretien">
+            <field name="vehicule_id" ref="vehicule_001"/>
+            <field name="type_entretien">preventif</field>
+            <field name="nature_entretien">vidange</field>
+            <field name="date_entretien">2024-01-10</field>
+            <field name="date_prochaine_entretien">2024-07-10</field>
+            <field name="kilometrage_entretien">43000</field>
+            <field name="kilometrage_prochain_entretien">53000</field>
+            <field name="description">Vidange moteur, remplacement filtre à huile et filtre à air. Contrôle général effectué.</field>
+            <field name="cout_main_oeuvre">5000</field>
+            <field name="fournisseur_id" ref="fournisseur_garage_central"/>
+            <field name="etat">termine</field>
+            <field name="numero_facture">FAC-2024-0089</field>
+        </record>
+        <record id="entretien_002" model="parc.entretien">
+            <field name="vehicule_id" ref="vehicule_002"/>
+            <field name="type_entretien">curatif</field>
+            <field name="nature_entretien">freins</field>
+            <field name="date_entretien">2024-02-15</field>
+            <field name="description">Remplacement des plaquettes de frein avant et arrière. Purge du circuit de freinage.</field>
+            <field name="cout_main_oeuvre">12000</field>
+            <field name="fournisseur_id" ref="fournisseur_garage_central"/>
+            <field name="etat">termine</field>
+            <field name="numero_facture">FAC-2024-0112</field>
+        </record>
+        <record id="entretien_003" model="parc.entretien">
+            <field name="vehicule_id" ref="vehicule_004"/>
+            <field name="type_entretien">curatif</field>
+            <field name="nature_entretien">moteur</field>
+            <field name="date_entretien">2024-03-01</field>
+            <field name="description">Révision complète du moteur, remplacement joints de culasse, vérification distribution.</field>
+            <field name="cout_main_oeuvre">80000</field>
+            <field name="fournisseur_id" ref="fournisseur_garage_central"/>
+            <field name="etat">en_cours</field>
+        </record>
+
+        <!-- ══ Consommations Carburant ══ -->
+        <record id="conso_001" model="parc.consommation">
+            <field name="vehicule_id" ref="vehicule_001"/>
+            <field name="chauffeur_id" ref="chauffeur_001"/>
+            <field name="date_consommation">2024-01-15</field>
+            <field name="type_carburant">diesel</field>
+            <field name="volume_litres">45</field>
+            <field name="prix_litre">215</field>
+            <field name="kilometrage_avant">44500</field>
+            <field name="kilometrage_apres">45000</field>
+            <field name="station">Naftal – Hussein Dey</field>
+            <field name="fournisseur_id" ref="fournisseur_naftal"/>
+        </record>
+        <record id="conso_002" model="parc.consommation">
+            <field name="vehicule_id" ref="vehicule_002"/>
+            <field name="chauffeur_id" ref="chauffeur_001"/>
+            <field name="date_consommation">2024-01-20</field>
+            <field name="type_carburant">diesel</field>
+            <field name="volume_litres">60</field>
+            <field name="prix_litre">215</field>
+            <field name="kilometrage_avant">77500</field>
+            <field name="kilometrage_apres">78000</field>
+            <field name="station">Naftal – Kouba</field>
+            <field name="fournisseur_id" ref="fournisseur_naftal"/>
+        </record>
+        <record id="conso_003" model="parc.consommation">
+            <field name="vehicule_id" ref="vehicule_003"/>
+            <field name="chauffeur_id" ref="chauffeur_003"/>
+            <field name="date_consommation">2024-01-25</field>
+            <field name="type_carburant">essence_sp</field>
+            <field name="volume_litres">40</field>
+            <field name="prix_litre">230</field>
+            <field name="kilometrage_avant">24600</field>
+            <field name="kilometrage_apres">25000</field>
+            <field name="station">Naftal – Oran Centre</field>
+            <field name="fournisseur_id" ref="fournisseur_naftal"/>
+        </record>
+
+        <!-- ══ Assurances ══ -->
+        <record id="assurance_001" model="parc.assurance">
+            <field name="vehicule_id" ref="vehicule_001"/>
+            <field name="compagnie_assurance">Alliance Assurances</field>
+            <field name="fournisseur_id" ref="fournisseur_alliance"/>
+            <field name="numero_police">POL-2024-VL-001</field>
+            <field name="type_assurance">tous_risques</field>
+            <field name="date_debut">2024-01-01</field>
+            <field name="date_expiration">2024-12-31</field>
+            <field name="prime_annuelle">85000</field>
+            <field name="franchise">15000</field>
+            <field name="agent_contact">Mme Sonia Kermiche</field>
+            <field name="telephone_agent">+213 21 73 82 91</field>
+        </record>
+        <record id="assurance_002" model="parc.assurance">
+            <field name="vehicule_id" ref="vehicule_002"/>
+            <field name="compagnie_assurance">Alliance Assurances</field>
+            <field name="fournisseur_id" ref="fournisseur_alliance"/>
+            <field name="numero_police">POL-2024-VU-002</field>
+            <field name="type_assurance">tiers</field>
+            <field name="date_debut">2024-01-01</field>
+            <field name="date_expiration">2024-12-31</field>
+            <field name="prime_annuelle">45000</field>
+            <field name="franchise">20000</field>
+            <field name="agent_contact">Mme Sonia Kermiche</field>
+            <field name="telephone_agent">+213 21 73 82 91</field>
+        </record>
+        <record id="assurance_003" model="parc.assurance">
+            <field name="vehicule_id" ref="vehicule_003"/>
+            <field name="compagnie_assurance">Alliance Assurances</field>
+            <field name="fournisseur_id" ref="fournisseur_alliance"/>
+            <field name="numero_police">POL-2024-VL-003</field>
+            <field name="type_assurance">tiers_etendu</field>
+            <field name="date_debut">2024-01-01</field>
+            <field name="date_expiration">2024-12-31</field>
+            <field name="prime_annuelle">62000</field>
+            <field name="agent_contact">Mme Sonia Kermiche</field>
+            <field name="telephone_agent">+213 21 73 82 91</field>
+        </record>
+
+        <!-- ══ Visites Techniques ══ -->
+        <record id="vt_001" model="parc.visite.technique">
+            <field name="vehicule_id" ref="vehicule_001"/>
+            <field name="date_visite">2024-01-05</field>
+            <field name="date_prochaine_visite">2026-01-05</field>
+            <field name="organisme_controle">Centre CNPA – Alger</field>
+            <field name="numero_rapport">CNPA-2024-0055</field>
+            <field name="resultat">favorable</field>
+            <field name="cout">3500</field>
+        </record>
+        <record id="vt_002" model="parc.visite.technique">
+            <field name="vehicule_id" ref="vehicule_002"/>
+            <field name="date_visite">2023-12-15</field>
+            <field name="date_prochaine_visite">2024-06-15</field>
+            <field name="organisme_controle">Centre CNPA – Blida</field>
+            <field name="numero_rapport">CNPA-2023-0789</field>
+            <field name="resultat">avec_reserves</field>
+            <field name="cout">3500</field>
+            <field name="observations">Réserves : légère fuite d'huile au niveau du joint de vilebrequin. À corriger avant la prochaine visite.</field>
+        </record>
+
+        <!-- ══ Sinistre ══ -->
+        <record id="sinistre_001" model="parc.sinistre">
+            <field name="vehicule_id" ref="vehicule_002"/>
+            <field name="chauffeur_id" ref="chauffeur_001"/>
+            <field name="date_sinistre">2024-02-10</field>
+            <field name="lieu_sinistre">Boulevard Krim Belkacem, Alger</field>
+            <field name="type_sinistre">accident</field>
+            <field name="description">Collision légère avec un véhicule tiers à un carrefour. Dommages au pare-choc avant et à la calandre.</field>
+            <field name="gravite">mineur</field>
+            <field name="tiers_impliques">True</field>
+            <field name="nombre_blesses">0</field>
+            <field name="cout_reparation">35000</field>
+            <field name="montant_indemnisation">30000</field>
+            <field name="assurance_id" ref="assurance_002"/>
+            <field name="numero_declaration">DECL-2024-0234</field>
+            <field name="date_declaration">2024-02-11</field>
+            <field name="etat">indemnise</field>
+        </record>
+
+    </data>
+</odoo>

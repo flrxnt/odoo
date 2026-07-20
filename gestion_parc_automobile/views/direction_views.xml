@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ══ List ══ -->
+        <record id="parc_direction_list" model="ir.ui.view">
+            <field name="name">parc.direction.list</field>
+            <field name="model">parc.direction</field>
+            <field name="arch" type="xml">
+                <tree string="Directions / Services">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="responsable_id"/>
+                    <field name="telephone"/>
+                    <field name="email"/>
+                    <field name="vehicule_count" string="Véhicules"/>
+                    <field name="chauffeur_count" string="Chauffeurs"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ══ Form ══ -->
+        <record id="parc_direction_form" model="ir.ui.view">
+            <field name="name">parc.direction.form</field>
+            <field name="model">parc.direction</field>
+            <field name="arch" type="xml">
+                <form string="Direction / Service">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_vehicules"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-car">
+                                <field name="vehicule_count" widget="statinfo"
+                                       string="Véhicules"/>
+                            </button>
+                            <button name="action_view_chauffeurs"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-id-card">
+                                <field name="chauffeur_count" widget="statinfo"
+                                       string="Chauffeurs"/>
+                            </button>
+                        </div>
+                        <group>
+                            <group string="Identification">
+                                <field name="name"/>
+                                <field name="code"/>
+                                <field name="active"/>
+                            </group>
+                            <group string="Contact">
+                                <field name="responsable_id"/>
+                                <field name="telephone"/>
+                                <field name="email"/>
+                            </group>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- ══ Search ══ -->
+        <record id="parc_direction_search" model="ir.ui.view">
+            <field name="name">parc.direction.search</field>
+            <field name="model">parc.direction</field>
+            <field name="arch" type="xml">
+                <search string="Directions">
+                    <field name="name"/>
+                    <field name="code"/>
+                    <field name="responsable_id"/>
+                    <filter string="Actives" name="filter_active"
+                            domain="[('active','=',True)]"/>
+                    <group string="Regrouper par">
+                        <filter string="Responsable" name="group_responsable"
+                                context="{'group_by': 'responsable_id'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ══ Action ══ -->
+        <record id="action_parc_direction" model="ir.actions.act_window">
+            <field name="name">Directions / Services</field>
+            <field name="res_model">parc.direction</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="parc_direction_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer votre première direction ou service
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

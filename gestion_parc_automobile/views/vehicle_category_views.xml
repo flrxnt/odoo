@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ══ List ══ -->
+        <record id="parc_categorie_vehicule_list" model="ir.ui.view">
+            <field name="name">parc.categorie.vehicule.list</field>
+            <field name="model">parc.categorie.vehicule</field>
+            <field name="arch" type="xml">
+                <tree string="Catégories de Véhicules">
+                    <field name="code"/>
+                    <field name="name"/>
+                    <field name="description"/>
+                    <field name="vehicule_count" string="Nb Véhicules"/>
+                    <field name="active" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ══ Form ══ -->
+        <record id="parc_categorie_vehicule_form" model="ir.ui.view">
+            <field name="name">parc.categorie.vehicule.form</field>
+            <field name="model">parc.categorie.vehicule</field>
+            <field name="arch" type="xml">
+                <form string="Catégorie de Véhicule">
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_vehicules"
+                                    type="object"
+                                    class="oe_stat_button"
+                                    icon="fa-car">
+                                <field name="vehicule_count" widget="statinfo"
+                                       string="Véhicules"/>
+                            </button>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="name"/>
+                                <field name="code"/>
+                            </group>
+                            <group>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <group string="Description">
+                            <field name="description" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- ══ Search ══ -->
+        <record id="parc_categorie_vehicule_search" model="ir.ui.view">
+            <field name="name">parc.categorie.vehicule.search</field>
+            <field name="model">parc.categorie.vehicule</field>
+            <field name="arch" type="xml">
+                <search string="Catégories">
+                    <field name="name" string="Catégorie"/>
+                    <field name="code"/>
+                    <filter string="Actives" name="filter_active"
+                            domain="[('active','=',True)]"/>
+                    <filter string="Archivées" name="filter_archived"
+                            domain="[('active','=',False)]"/>
+                </search>
+            </field>
+        </record>
+
+        <!-- ══ Action ══ -->
+        <record id="action_parc_categorie_vehicule" model="ir.actions.act_window">
+            <field name="name">Catégories de Véhicules</field>
+            <field name="res_model">parc.categorie.vehicule</field>
+            <field name="view_mode">tree,form</field>
+            <field name="search_view_id" ref="parc_categorie_vehicule_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer votre première catégorie de véhicule
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

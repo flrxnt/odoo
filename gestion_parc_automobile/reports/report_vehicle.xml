@@ -1,0 +1,256 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ══ Action Rapport ══ -->
+        <record id="action_report_vehicule" model="ir.actions.report">
+            <field name="name">Fiche d'Identité Véhicule</field>
+            <field name="model">parc.vehicule</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">gestion_parc_automobile.report_vehicule_template</field>
+            <field name="report_file">gestion_parc_automobile.report_vehicule_template</field>
+            <field name="binding_model_id" ref="model_parc_vehicule"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="base.paperformat_euro"/>
+        </record>
+
+        <!-- ══ Template QWeb ══ -->
+        <template id="report_vehicule_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <!-- En-tête -->
+                            <div class="row mb-4">
+                                <div class="col-12 text-center">
+                                    <h2 class="text-primary">
+                                        FICHE D'IDENTITÉ VÉHICULE
+                                    </h2>
+                                    <hr class="border-primary"/>
+                                </div>
+                            </div>
+
+                            <!-- Identification principale -->
+                            <div class="row mb-3">
+                                <div class="col-8">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-primary">
+                                            <tr>
+                                                <th colspan="2" class="text-center">
+                                                    IDENTIFICATION DU VÉHICULE
+                                                </th>
+                                            </tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-bold" style="width:40%">Immatriculation</td>
+                                                <td class="fw-bold text-primary fs-5">
+                                                    <t t-esc="doc.name"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Référence Interne</td>
+                                                <td><t t-esc="doc.reference"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Marque</td>
+                                                <td><t t-esc="doc.marque"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Modèle</td>
+                                                <td><t t-esc="doc.modele"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Année de Fabrication</td>
+                                                <td><t t-esc="doc.annee_fabrication"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Couleur</td>
+                                                <td><t t-esc="doc.couleur"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Type de Carburant</td>
+                                                <td><t t-esc="dict(doc.fields_get(['type_carburant'])['type_carburant']['selection'])[doc.type_carburant]" t-if="doc.type_carburant"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Puissance (CV)</td>
+                                                <td><t t-esc="doc.puissance_cv"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Nombre de Places</td>
+                                                <td><t t-esc="doc.nombre_places"/></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-4 text-center">
+                                    <t t-if="doc.image">
+                                        <img t-att-src="'data:image/png;base64,' + doc.image.decode('utf-8')"
+                                             style="max-width:180px; max-height:130px;"
+                                             alt="Photo du véhicule"/>
+                                    </t>
+                                    <t t-else="">
+                                        <div style="width:180px; height:130px; border:1px dashed #ccc; display:flex; align-items:center; justify-content:center; color:#ccc; margin:auto;">
+                                            Pas de photo
+                                        </div>
+                                    </t>
+                                    <div class="mt-2">
+                                        <span t-attf-class="badge bg-#{
+                                            'success' if doc.etat == 'disponible' else
+                                            'warning' if doc.etat == 'affecte' else
+                                            'info' if doc.etat == 'en_entretien' else 'danger'
+                                        } fs-6">
+                                            <t t-esc="dict(doc.fields_get(['etat'])['etat']['selection'])[doc.etat]"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Documents & Acquisition -->
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-secondary">
+                                            <tr><th colspan="2">DOCUMENTS</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-bold">N° Châssis</td>
+                                                <td><t t-esc="doc.numero_chassis or '—'"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">N° Carte Grise</td>
+                                                <td><t t-esc="doc.numero_carte_grise or '—'"/></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-6">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-secondary">
+                                            <tr><th colspan="2">ACQUISITION</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-bold">Date d'Acquisition</td>
+                                                <td><t t-esc="doc.date_acquisition"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Date de Mise en Service</td>
+                                                <td><t t-esc="doc.date_mise_en_service"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Valeur d'Acquisition</td>
+                                                <td>
+                                                    <t t-esc="'{:,.2f}'.format(doc.valeur_acquisition)"/> DZD
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Affectation & Classification -->
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-secondary">
+                                            <tr><th colspan="2">CLASSIFICATION</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-bold">Catégorie</td>
+                                                <td><t t-esc="doc.categorie_id.name or '—'"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Direction / Service</td>
+                                                <td><t t-esc="doc.direction_id.name or '—'"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Chauffeur Actuel</td>
+                                                <td><t t-esc="doc.chauffeur_actuel_id.name or '—'"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Kilométrage Actuel</td>
+                                                <td>
+                                                    <t t-esc="'{:,.0f}'.format(doc.kilometrage_actuel)"/> km
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-6">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-secondary">
+                                            <tr><th colspan="2">COÛTS D'EXPLOITATION</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-bold">Total Entretiens</td>
+                                                <td><t t-esc="'{:,.2f}'.format(doc.cout_total_entretiens)"/> DZD</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Total Carburant</td>
+                                                <td><t t-esc="'{:,.2f}'.format(doc.cout_total_carburant)"/> DZD</td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Total Assurances</td>
+                                                <td><t t-esc="'{:,.2f}'.format(doc.cout_total_assurances)"/> DZD</td>
+                                            </tr>
+                                            <tr class="table-warning">
+                                                <td class="fw-bold">COÛT TOTAL GLOBAL</td>
+                                                <td class="fw-bold">
+                                                    <t t-esc="'{:,.2f}'.format(doc.cout_total_global)"/> DZD
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Assurance active -->
+                            <t t-if="doc.assurance_active_id">
+                                <div class="row mb-3">
+                                    <div class="col-12">
+                                        <table class="table table-bordered table-sm">
+                                            <thead class="table-success">
+                                                <tr><th colspan="4">ASSURANCE EN COURS</th></tr>
+                                            </thead>
+                                            <tbody>
+                                                <tr>
+                                                    <th>Compagnie</th>
+                                                    <th>N° Police</th>
+                                                    <th>Type</th>
+                                                    <th>Expiration</th>
+                                                </tr>
+                                                <tr>
+                                                    <td><t t-esc="doc.assurance_active_id.compagnie_assurance"/></td>
+                                                    <td><t t-esc="doc.assurance_active_id.numero_police"/></td>
+                                                    <td><t t-esc="doc.assurance_active_id.type_assurance"/></td>
+                                                    <td><t t-esc="doc.assurance_active_id.date_expiration"/></td>
+                                                </tr>
+                                            </tbody>
+                                        </table>
+                                    </div>
+                                </div>
+                            </t>
+
+                            <!-- Pied de page -->
+                            <div class="row mt-4">
+                                <div class="col-6">
+                                    <p>Date d'édition : <t t-esc="context_timestamp(datetime.datetime.now()).strftime('%d/%m/%Y')"/></p>
+                                </div>
+                                <div class="col-6 text-end">
+                                    <p>Signature &amp; Cachet :</p>
+                                    <br/><br/><br/>
+                                    <p>____________________________</p>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>

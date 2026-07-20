@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ════════════════════════════════════════
+             MENU PRINCIPAL
+        ════════════════════════════════════════ -->
+        <menuitem id="menu_parc_automobile_root"
+                  name="Parc Automobile"
+                  sequence="10"
+                  web_icon="gestion_parc_automobile,static/description/icon.png"
+                  groups="gestion_parc_automobile.group_parc_utilisateur"/>
+
+        <!-- ═══ Tableau de Bord ═══ -->
+        <menuitem id="menu_parc_dashboard"
+                  name="Tableau de Bord"
+                  parent="menu_parc_automobile_root"
+                  action="action_parc_dashboard"
+                  sequence="5"
+                  groups="gestion_parc_automobile.group_parc_utilisateur"/>
+
+        <!-- ═══ Véhicules ═══ -->
+        <menuitem id="menu_parc_vehicules"
+                  name="Véhicules"
+                  parent="menu_parc_automobile_root"
+                  sequence="10"
+                  groups="gestion_parc_automobile.group_parc_utilisateur"/>
+
+        <menuitem id="menu_parc_vehicules_all"
+                  name="Tous les Véhicules"
+                  parent="menu_parc_vehicules"
+                  action="action_parc_vehicule"
+                  sequence="1"
+                  groups="gestion_parc_automobile.group_parc_utilisateur"/>
+
+        <!-- ═══ Chauffeurs ═══ -->
+        <menuitem id="menu_parc_chauffeurs"
+                  name="Chauffeurs"
+                  parent="menu_parc_automobile_root"
+                  sequence="20"
+                  groups="gestion_parc_automobile.group_parc_utilisateur"/>
+
+        <menuitem id="menu_parc_chauffeurs_all"
+                  name="Tous les Chauffeurs"
+                  parent="menu_parc_chauffeurs"
+                  action="action_parc_chauffeur"
+                  sequence="1"
+                  groups="gestion_parc_automobile.group_parc_utilisateur"/>
+
+        <menuitem id="menu_parc_alertes_permis"
+                  name="Permis à Renouveler"
+                  parent="menu_parc_chauffeurs"
+                  action="action_parc_alertes_permis"
+                  sequence="2"
+                  groups="gestion_parc_automobile.group_parc_responsable"/>
+
+        <!-- ═══ Opérations ═══ -->
+        <menuitem id="menu_parc_operations"
+                  name="Opérations"
+                  parent="menu_parc_automobile_root"
+                  sequence="30"
+                  groups="gestion_parc_automobile.group_parc_utilisateur"/>
+
+        <menuitem id="menu_parc_affectations"
+                  name="Affectations"
+                  parent="menu_parc_operations"
+                  action="action_parc_affectation"
+                  sequence="1"
+                  groups="gestion_parc_automobile.group_parc_utilisateur"/>
+
+        <menuitem id="menu_parc_entretiens"
+                  name="Entretiens"
+                  parent="menu_parc_operations"
+                  action="action_parc_entretien"
+                  sequence="2"
+                  groups="gestion_parc_automobile.group_parc_utilisateur"/>
+
+        <menuitem id="menu_parc_consommations"
+                  name="Consommations Carburant"
+                  parent="menu_parc_operations"
+                  action="action_parc_consommation"
+                  sequence="3"
+                  groups="gestion_parc_automobile.group_parc_utilisateur"/>
+
+        <menuitem id="menu_parc_visites"
+                  name="Visites Techniques"
+                  parent="menu_parc_operations"
+                  action="action_parc_visite_technique"
+                  sequence="4"
+                  groups="gestion_parc_automobile.group_parc_utilisateur"/>
+
+        <!-- ═══ Gestion Administrative ═══ -->
+        <menuitem id="menu_parc_admin"
+                  name="Gestion Administrative"
+                  parent="menu_parc_automobile_root"
+                  sequence="40"
+                  groups="gestion_parc_automobile.group_parc_responsable"/>
+
+        <menuitem id="menu_parc_assurances"
+                  name="Assurances"
+                  parent="menu_parc_admin"
+                  action="action_parc_assurance"
+                  sequence="1"
+                  groups="gestion_parc_automobile.group_parc_responsable"/>
+
+        <menuitem id="menu_parc_assurances_alertes"
+                  name="Alertes Expiration"
+                  parent="menu_parc_admin"
+                  action="action_parc_alertes_assurances"
+                  sequence="2"
+                  groups="gestion_parc_automobile.group_parc_responsable"/>
+
+        <menuitem id="menu_parc_sinistres"
+                  name="Sinistres &amp; Incidents"
+                  parent="menu_parc_admin"
+                  action="action_parc_sinistre"
+                  sequence="3"
+                  groups="gestion_parc_automobile.group_parc_responsable"/>
+
+        <!-- ═══ Finances ═══ -->
+        <menuitem id="menu_parc_finances"
+                  name="Finances"
+                  parent="menu_parc_automobile_root"
+                  sequence="50"
+                  groups="gestion_parc_automobile.group_parc_responsable"/>
+
+        <menuitem id="menu_parc_couts"
+                  name="Coûts d'Exploitation"
+                  parent="menu_parc_finances"
+                  action="action_parc_cout_exploitation"
+                  sequence="1"
+                  groups="gestion_parc_automobile.group_parc_responsable"/>
+
+        <!-- ═══ Partenaires ═══ -->
+        <menuitem id="menu_parc_partenaires"
+                  name="Partenaires"
+                  parent="menu_parc_automobile_root"
+                  sequence="60"
+                  groups="gestion_parc_automobile.group_parc_utilisateur"/>
+
+        <menuitem id="menu_parc_fournisseurs"
+                  name="Fournisseurs &amp; Garages"
+                  parent="menu_parc_partenaires"
+                  action="action_parc_fournisseur"
+                  sequence="1"
+                  groups="gestion_parc_automobile.group_parc_utilisateur"/>
+
+        <!-- ═══ Rapports ═══ -->
+        <menuitem id="menu_parc_rapports"
+                  name="Rapports"
+                  parent="menu_parc_automobile_root"
+                  sequence="70"
+                  groups="gestion_parc_automobile.group_parc_responsable"/>
+
+        <menuitem id="menu_parc_rapport_vehicule"
+                  name="Fiches Véhicules"
+                  parent="menu_parc_rapports"
+                  action="action_parc_vehicule"
+                  sequence="1"
+                  groups="gestion_parc_automobile.group_parc_responsable"/>
+
+        <menuitem id="menu_parc_rapport_entretiens"
+                  name="Rapport Entretiens"
+                  parent="menu_parc_rapports"
+                  action="action_parc_entretien"
+                  sequence="2"
+                  groups="gestion_parc_automobile.group_parc_responsable"/>
+
+        <menuitem id="menu_parc_rapport_assurances"
+                  name="Rapport Assurances"
+                  parent="menu_parc_rapports"
+                  action="action_parc_assurance"
+                  sequence="3"
+                  groups="gestion_parc_automobile.group_parc_responsable"/>
+
+        <menuitem id="menu_parc_rapport_couts"
+                  name="Rapport Coûts d'Exploitation"
+                  parent="menu_parc_rapports"
+                  action="action_parc_cout_exploitation"
+                  sequence="4"
+                  groups="gestion_parc_automobile.group_parc_responsable"/>
+
+        <!-- ═══ Configuration ═══ -->
+        <menuitem id="menu_parc_configuration"
+                  name="Configuration"
+                  parent="menu_parc_automobile_root"
+                  sequence="80"
+                  groups="gestion_parc_automobile.group_parc_admin"/>
+
+        <menuitem id="menu_parc_config_categories"
+                  name="Catégories Véhicules"
+                  parent="menu_parc_configuration"
+                  action="action_parc_categorie_vehicule"
+                  sequence="1"
+                  groups="gestion_parc_automobile.group_parc_admin"/>
+
+        <menuitem id="menu_parc_config_directions"
+                  name="Directions / Services"
+                  parent="menu_parc_configuration"
+                  action="action_parc_direction"
+                  sequence="2"
+                  groups="gestion_parc_automobile.group_parc_admin"/>
+
+    </data>
+</odoo>

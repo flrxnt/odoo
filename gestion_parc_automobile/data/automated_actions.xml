@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <!-- ══ Mise à jour quotidienne des états assurances ══ -->
+        <record id="ir_cron_update_assurance_etat" model="ir.cron">
+            <field name="name">Parc Auto – Mise à jour état assurances</field>
+            <field name="model_id" ref="model_parc_assurance"/>
+            <field name="state">code</field>
+            <field name="code">
+today = datetime.date.today()
+records = env['parc.assurance'].search([('active', '=', True)])
+for r in records:
+    if r.etat not in ('resiliee', 'suspendue'):
+        if r.date_expiration and r.date_expiration &lt; today:
+            r.with_context(tracking_disable=True).write({'etat': 'expiree'})
+        elif r.etat == 'expiree' and r.date_expiration and r.date_expiration &gt;= today:
+            r.with_context(tracking_disable=True).write({'etat': 'active'})
+            </field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- ══ Mise à jour quotidienne des états visites techniques ══ -->
+        <record id="ir_cron_update_visite_etat" model="ir.cron">
+            <field name="name">Parc Auto – Mise à jour état visites techniques</field>
+            <field name="model_id" ref="model_parc_visite_technique"/>
+            <field name="state">code</field>
+            <field name="code">
+today = datetime.date.today()
+records = env['parc.visite.technique'].search([
+    ('active', '=', True),
+    ('resultat', '=', False),
+    ('date_prochaine_visite', '!=', False),
+    ('date_prochaine_visite', '&lt;', str(today)),
+])
+records.with_context(tracking_disable=True).write({'etat': 'en_retard'})
+            </field>
+            <field name="interval_number">1</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- ══ Notification hebdo – Assurances expirant dans 30j ══ -->
+        <record id="ir_cron_notify_assurances" model="ir.cron">
+            <field name="name">Parc Auto – Notifications assurances (30j)</field>
+            <field name="model_id" ref="model_parc_assurance"/>
+            <field name="state">code</field>
+            <field name="code">
+today = datetime.date.today()
+limit = today + datetime.timedelta(days=30)
+assurances = env['parc.assurance'].search([
+    ('etat', '=', 'active'),
+    ('date_expiration', '&lt;=', str(limit)),
+    ('date_expiration', '&gt;=', str(today)),
+])
+admin_user = env.ref('base.user_admin')
+for assurance in assurances:
+    existing = env['mail.activity'].search([
+        ('res_model', '=', 'parc.assurance'),
+        ('res_id', '=', assurance.id),
+        ('summary', '=', "Assurance proche de l'expiration"),
+    ], limit=1)
+    if not existing:
+        assurance.activity_schedule(
+            'mail.mail_activity_data_warning',
+            date_deadline=assurance.date_expiration,
+            summary="Assurance proche de l'expiration",
+            note="L'assurance %s expire le %s." % (assurance.name, assurance.date_expiration),
+            user_id=admin_user.id,
+        )
+            </field>
+            <field name="interval_number">7</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- ══ Notification hebdo – Permis chauffeurs expirant dans 30j ══ -->
+        <record id="ir_cron_notify_permis" model="ir.cron">
+            <field name="name">Parc Auto – Notifications permis chauffeurs (30j)</field>
+            <field name="model_id" ref="model_parc_chauffeur"/>
+            <field name="state">code</field>
+            <field name="code">
+today = datetime.date.today()
+limit = today + datetime.timedelta(days=30)
+chauffeurs = env['parc.chauffeur'].search([
+    ('etat', '=', 'actif'),
+    ('date_expiration_permis', '&lt;=', str(limit)),
+    ('date_expiration_permis', '&gt;=', str(today)),
+])
+admin_user = env.ref('base.user_admin')
+for chauffeur in chauffeurs:
+    existing = env['mail.activity'].search([
+        ('res_model', '=', 'parc.chauffeur'),
+        ('res_id', '=', chauffeur.id),
+        ('summary', '=', "Permis de conduire proche de l'expiration"),
+    ], limit=1)
+    if not existing:
+        chauffeur.activity_schedule(
+            'mail.mail_activity_data_warning',
+            date_deadline=chauffeur.date_expiration_permis,
+            summary="Permis de conduire proche de l'expiration",
+            note="Le permis de %s expire le %s." % (chauffeur.name, chauffeur.date_expiration_permis),
+            user_id=admin_user.id,
+        )
+            </field>
+            <field name="interval_number">7</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+
+        <!-- ══ Notification hebdo – Visites techniques dans 30j ══ -->
+        <record id="ir_cron_notify_visites" model="ir.cron">
+            <field name="name">Parc Auto – Notifications visites techniques (30j)</field>
+            <field name="model_id" ref="model_parc_visite_technique"/>
+            <field name="state">code</field>
+            <field name="code">
+today = datetime.date.today()
+limit = today + datetime.timedelta(days=30)
+visites = env['parc.visite.technique'].search([
+    ('date_prochaine_visite', '&lt;=', str(limit)),
+    ('date_prochaine_visite', '&gt;=', str(today)),
+    ('active', '=', True),
+    ('resultat', '=', False),
+])
+admin_user = env.ref('base.user_admin')
+for visite in visites:
+    existing = env['mail.activity'].search([
+        ('res_model', '=', 'parc.visite.technique'),
+        ('res_id', '=', visite.id),
+        ('summary', '=', 'Visite technique à renouveler'),
+    ], limit=1)
+    if not existing:
+        visite.activity_schedule(
+            'mail.mail_activity_data_warning',
+            date_deadline=visite.date_prochaine_visite,
+            summary='Visite technique à renouveler',
+            note="La visite technique du véhicule %s doit être renouvelée avant le %s." % (
+                visite.vehicule_id.name, visite.date_prochaine_visite),
+            user_id=admin_user.id,
+        )
+            </field>
+            <field name="interval_number">7</field>
+            <field name="interval_type">days</field>
+            <field name="numbercall">-1</field>
+            <field name="active">True</field>
+        </record>
+
+    </data>
+</odoo>

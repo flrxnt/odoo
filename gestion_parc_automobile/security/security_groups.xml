@@ -1,0 +1,47 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="0">
+
+        <!-- ── Catégorie de module ── -->
+        <record id="module_category_parc_automobile" model="ir.module.category">
+            <field name="name">Parc Automobile</field>
+            <field name="description">Gestion centralisée du parc automobile</field>
+            <field name="sequence">25</field>
+        </record>
+
+        <!-- ── Groupe Utilisateur ── -->
+        <record id="group_parc_utilisateur" model="res.groups">
+            <field name="name">Utilisateur Parc</field>
+            <field name="category_id" ref="module_category_parc_automobile"/>
+            <field name="implied_ids" eval="[(4, ref('base.group_user'))]"/>
+            <field name="comment">
+                Peut consulter les véhicules, chauffeurs, entretiens et créer
+                des consommations carburant.
+            </field>
+        </record>
+
+        <!-- ── Groupe Responsable ── -->
+        <record id="group_parc_responsable" model="res.groups">
+            <field name="name">Responsable Parc</field>
+            <field name="category_id" ref="module_category_parc_automobile"/>
+            <field name="implied_ids" eval="[(4, ref('group_parc_utilisateur'))]"/>
+            <field name="comment">
+                Peut créer et modifier tous les enregistrements du parc.
+                Valide les affectations et les entretiens.
+            </field>
+        </record>
+
+        <!-- ── Groupe Administrateur ── -->
+        <record id="group_parc_admin" model="res.groups">
+            <field name="name">Administrateur Parc</field>
+            <field name="category_id" ref="module_category_parc_automobile"/>
+            <field name="implied_ids" eval="[(4, ref('group_parc_responsable'))]"/>
+            <field name="users" eval="[(4, ref('base.user_root')), (4, ref('base.user_admin'))]"/>
+            <field name="comment">
+                Accès complet : configuration, suppression, paramétrage des
+                séquences et des règles de sécurité.
+            </field>
+        </record>
+
+    </data>
+</odoo>

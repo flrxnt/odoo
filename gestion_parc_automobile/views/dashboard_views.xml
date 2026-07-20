@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ══ Action Dashboard – Kanban Véhicules (vue principale) ══ -->
+        <record id="action_parc_dashboard" model="ir.actions.act_window">
+            <field name="name">Tableau de Bord Parc Automobile</field>
+            <field name="res_model">parc.vehicule</field>
+            <field name="view_mode">kanban,graph,pivot,tree</field>
+            <field name="context">{}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Bienvenue dans le Tableau de Bord Parc Automobile
+                </p>
+                <p>Commencez par ajouter des véhicules à votre parc.</p>
+            </field>
+        </record>
+
+        <!-- ══ Vue Kanban dédiée Dashboard ══ -->
+        <record id="parc_dashboard_kanban" model="ir.ui.view">
+            <field name="name">parc.vehicule.dashboard.kanban</field>
+            <field name="model">parc.vehicule</field>
+            <field name="priority">20</field>
+            <field name="arch" type="xml">
+                <kanban string="Tableau de Bord – Parc Automobile"
+                        default_group_by="etat"
+                        group_create="false">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="marque"/>
+                    <field name="modele"/>
+                    <field name="etat"/>
+                    <field name="image"/>
+                    <field name="chauffeur_actuel_id"/>
+                    <field name="kilometrage_actuel"/>
+                    <field name="cout_total_global"/>
+                    <field name="assurance_active_id"/>
+                    <field name="prochaine_visite_date"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="o_kanban_image">
+                                    <img t-att-src="kanban_image('parc.vehicule', 'image', record.id.raw_value)"
+                                         alt="Véhicule" class="o_image_64_contain"/>
+                                </div>
+                                <div class="oe_kanban_details">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="name"/>
+                                    </strong>
+                                    <div>
+                                        <field name="marque"/>
+                                        <t t-esc="' '"/>
+                                        <field name="modele"/>
+                                    </div>
+                                    <div t-if="typeof record.chauffeur_actuel_id !== 'undefined' &amp;&amp; record.chauffeur_actuel_id.value">
+                                        <i class="fa fa-user me-1"/>
+                                        <field name="chauffeur_actuel_id"/>
+                                    </div>
+                                    <div>
+                                        <i class="fa fa-tachometer me-1"/>
+                                        <field name="kilometrage_actuel"/> km
+                                    </div>
+                                    <div t-if="typeof record.prochaine_visite_date !== 'undefined' &amp;&amp; record.prochaine_visite_date.value">
+                                        <i class="fa fa-check-circle me-1"/>
+                                        VT : <field name="prochaine_visite_date"/>
+                                    </div>
+                                    <div>
+                                        <i class="fa fa-money me-1"/>
+                                        <field name="cout_total_global"/> DZD
+                                    </div>
+                                    <div class="o_kanban_tags_section mt-1">
+                                        <span class="badge rounded-pill"
+                                              t-attf-class="#{
+                                                record.etat.raw_value == 'disponible' ? 'text-bg-success' :
+                                                record.etat.raw_value == 'affecte' ? 'text-bg-warning' :
+                                                record.etat.raw_value == 'en_entretien' ? 'text-bg-info' :
+                                                'text-bg-danger'
+                                              }">
+                                            <field name="etat"/>
+                                        </span>
+                                        <span t-if="typeof record.assurance_active_id === 'undefined' || !record.assurance_active_id.value"
+                                              class="badge rounded-pill text-bg-danger ms-1">
+                                            <i class="fa fa-shield"/> Sans assurance
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- ══ Vue Graph dédiée Dashboard – Répartition par État ══ -->
+        <record id="parc_dashboard_graph_etat" model="ir.ui.view">
+            <field name="name">parc.vehicule.dashboard.graph.etat</field>
+            <field name="model">parc.vehicule</field>
+            <field name="priority">20</field>
+            <field name="arch" type="xml">
+                <graph string="Répartition du Parc par État" type="pie">
+                    <field name="etat"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- ══ Action Alertes Assurances ══ -->
+        <record id="action_parc_alertes_assurances" model="ir.actions.act_window">
+            <field name="name">Assurances – Alertes Expiration</field>
+            <field name="res_model">parc.assurance</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">[('etat','in',['active','expiree']),('est_proche_expiration','=',True)]</field>
+            <field name="context">{'search_default_filter_proche': 1}</field>
+        </record>
+
+        <!-- ══ Action Alertes Visites Techniques ══ -->
+        <record id="action_parc_alertes_visites" model="ir.actions.act_window">
+            <field name="name">Visites Techniques – En Retard / À Venir</field>
+            <field name="res_model">parc.visite.technique</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">['|',('en_retard','=',True),('jours_avant_echeance','&lt;=',30)]</field>
+        </record>
+
+        <!-- ══ Action Alertes Permis Chauffeurs ══ -->
+        <record id="action_parc_alertes_permis" model="ir.actions.act_window">
+            <field name="name">Chauffeurs – Permis à Renouveler</field>
+            <field name="res_model">parc.chauffeur</field>
+            <field name="view_mode">tree,form</field>
+            <field name="domain">['|',('permis_expire','=',True),('jours_avant_expiration_permis','&lt;=',30)]</field>
+        </record>
+
+    </data>
+</odoo>

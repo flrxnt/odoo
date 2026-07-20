@@ -1,0 +1,205 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ══ List ══ -->
+        <record id="parc_assurance_list" model="ir.ui.view">
+            <field name="name">parc.assurance.list</field>
+            <field name="model">parc.assurance</field>
+            <field name="arch" type="xml">
+                <tree string="Assurances"
+                      decoration-danger="etat == 'expiree'"
+                      decoration-warning="est_proche_expiration == True and etat == 'active'">
+                    <field name="name"/>
+                    <field name="vehicule_id"/>
+                    <field name="compagnie_assurance"/>
+                    <field name="type_assurance"/>
+                    <field name="date_debut"/>
+                    <field name="date_expiration"/>
+                    <field name="prime_annuelle" string="Prime Annuelle (DZD)"/>
+                    <field name="jours_avant_expiration" string="Jours restants"/>
+                    <field name="etat" widget="badge"
+                           decoration-success="etat == 'active'"
+                           decoration-danger="etat == 'expiree'"
+                           decoration-warning="etat == 'suspendue'"
+                           decoration-muted="etat == 'resiliee'"/>
+                    <field name="est_proche_expiration" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ══ Form ══ -->
+        <record id="parc_assurance_form" model="ir.ui.view">
+            <field name="name">parc.assurance.form</field>
+            <field name="model">parc.assurance</field>
+            <field name="arch" type="xml">
+                <form string="Assurance">
+                    <header>
+                        <field name="etat" widget="statusbar"
+                               statusbar_visible="active,expiree"/>
+                    </header>
+                    <sheet>
+                        <div class="alert alert-warning" role="alert"
+                             attrs="{'invisible': ['|', ('est_proche_expiration', '=', False), ('etat', '!=', 'active')]}">
+                            <i class="fa fa-exclamation-triangle me-2"/>
+                            Cette assurance expire dans
+                            <field name="jours_avant_expiration" readonly="1"/>
+                            jour(s) !
+                        </div>
+                        <div class="alert alert-danger" role="alert"
+                             attrs="{'invisible': [('etat', '!=', 'expiree')]}">
+                            <i class="fa fa-times-circle me-2"/>
+                            Cette assurance est expirée. Veuillez la renouveler.
+                        </div>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Identification">
+                                <field name="vehicule_id"/>
+                                <field name="compagnie_assurance"/>
+                                <field name="fournisseur_id"/>
+                                <field name="numero_police"/>
+                                <field name="type_assurance"/>
+                            </group>
+                            <group string="Période &amp; Prime">
+                                <field name="date_debut"/>
+                                <field name="date_expiration"/>
+                                <field name="prime_annuelle" string="Prime Annuelle (DZD)"/>
+                                <field name="prime_mensuelle" readonly="1"
+                                       string="Prime Mensuelle (DZD)"/>
+                                <field name="franchise" string="Franchise (DZD)"/>
+                            </group>
+                        </group>
+                        <group>
+                            <group string="Agent de Contact">
+                                <field name="agent_contact"/>
+                                <field name="telephone_agent"/>
+                            </group>
+                            <group string="État">
+                                <field name="etat"/>
+                                <field name="jours_avant_expiration" readonly="1"/>
+                                <field name="est_proche_expiration" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="Garanties Couvertes">
+                            <field name="garanties" nolabel="1"
+                                   placeholder="Détailler les garanties..."/>
+                        </group>
+                        <group string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- ══ Kanban ══ -->
+        <record id="parc_assurance_kanban" model="ir.ui.view">
+            <field name="name">parc.assurance.kanban</field>
+            <field name="model">parc.assurance</field>
+            <field name="arch" type="xml">
+                <kanban string="Assurances" default_group_by="etat">
+                    <field name="name"/>
+                    <field name="vehicule_id"/>
+                    <field name="compagnie_assurance"/>
+                    <field name="type_assurance"/>
+                    <field name="date_expiration"/>
+                    <field name="etat"/>
+                    <field name="est_proche_expiration"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="oe_kanban_details">
+                                    <strong><field name="name"/></strong>
+                                    <div><i class="fa fa-car me-1"/><field name="vehicule_id"/></div>
+                                    <div><i class="fa fa-building me-1"/><field name="compagnie_assurance"/></div>
+                                    <div>Type : <field name="type_assurance"/></div>
+                                    <div>Expire : <field name="date_expiration"/></div>
+                                    <div class="o_kanban_tags_section mt-1">
+                                        <span class="badge rounded-pill"
+                                              t-attf-class="#{record.etat.raw_value == 'active' ? 'text-bg-success' : record.etat.raw_value == 'expiree' ? 'text-bg-danger' : 'text-bg-warning'}">
+                                            <field name="etat"/>
+                                        </span>
+                                        <span t-if="record.est_proche_expiration.raw_value"
+                                              class="badge rounded-pill text-bg-warning ms-1">
+                                            <i class="fa fa-exclamation-triangle"/>
+                                            Expire bientôt
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- ══ Graph ══ -->
+        <record id="parc_assurance_graph" model="ir.ui.view">
+            <field name="name">parc.assurance.graph</field>
+            <field name="model">parc.assurance</field>
+            <field name="arch" type="xml">
+                <graph string="Primes par Type d'Assurance" type="bar">
+                    <field name="type_assurance"/>
+                    <field name="prime_annuelle" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- ══ Search ══ -->
+        <record id="parc_assurance_search" model="ir.ui.view">
+            <field name="name">parc.assurance.search</field>
+            <field name="model">parc.assurance</field>
+            <field name="arch" type="xml">
+                <search string="Assurances">
+                    <field name="name"/>
+                    <field name="vehicule_id"/>
+                    <field name="compagnie_assurance"/>
+                    <field name="numero_police"/>
+                    <separator/>
+                    <filter string="Actives" name="filter_active"
+                            domain="[('etat','=','active')]"/>
+                    <filter string="Expirées" name="filter_expiree"
+                            domain="[('etat','=','expiree')]"/>
+                    <filter string="Proche Expiration (30j)"
+                            name="filter_proche"
+                            domain="[('est_proche_expiration','=',True),('etat','=','active')]"/>
+                    <filter string="Résiliées" name="filter_resiliee"
+                            domain="[('etat','=','resiliee')]"/>
+                    <group string="Regrouper par">
+                        <filter string="Véhicule" name="group_vehicule"
+                                context="{'group_by': 'vehicule_id'}"/>
+                        <filter string="Type" name="group_type"
+                                context="{'group_by': 'type_assurance'}"/>
+                        <filter string="Compagnie" name="group_compagnie"
+                                context="{'group_by': 'compagnie_assurance'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ══ Action ══ -->
+        <record id="action_parc_assurance" model="ir.actions.act_window">
+            <field name="name">Assurances</field>
+            <field name="res_model">parc.assurance</field>
+            <field name="view_mode">tree,kanban,form,graph</field>
+            <field name="search_view_id" ref="parc_assurance_search"/>
+            <field name="context">{'search_default_filter_active': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Enregistrer une assurance
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

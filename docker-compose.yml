@@ -1,0 +1,97 @@
+version: '3.8'
+
+# ============================================================
+# Docker Compose – Parc Automobile Odoo 16
+# ============================================================
+# Lancement : docker compose up -d
+# Accès      : http://localhost:8069
+# DB Admin   : http://localhost:8069/web/database/manager
+# ============================================================
+
+services:
+
+  # ── Base de données PostgreSQL ──────────────────────────
+  db:
+    image: postgres:14
+    container_name: parc_auto_db
+    environment:
+      # Ne pas pré-créer la BD : Odoo le fait lui-même via le gestionnaire
+      POSTGRES_USER: odoo
+      POSTGRES_PASSWORD: odoo
+      POSTGRES_DB: postgres
+      PGDATA: /var/lib/postgresql/data/pgdata
+    volumes:
+      - parc_db_data:/var/lib/postgresql/data/pgdata
+    networks:
+      - parc_network
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U odoo -d postgres"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+    restart: unless-stopped
+
+  # ── Application Odoo ─────────────────────────────────────
+  web:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: parc_auto_odoo
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      HOST: db
+      PORT: 5432
+      USER: odoo
+      PASSWORD: odoo
+    ports:
+      - "8069:8069"
+      - "8072:8072"
+    volumes:
+      - parc_odoo_data:/var/lib/odoo
+      - parc_odoo_logs:/var/log/odoo
+      # Montage du module en mode développement (hot-reload)
+      - ./gestion_parc_automobile:/mnt/extra-addons/gestion_parc_automobile:ro
+    networks:
+      - parc_network
+    restart: unless-stopped
+    command: >
+      odoo
+      --config=/etc/odoo/odoo.conf
+      --db_host=db
+      --db_port=5432
+      --db_user=odoo
+      --db_password=odoo
+      --addons-path=/usr/lib/python3/dist-packages/odoo/addons,/mnt/extra-addons
+
+# ── pgAdmin (facultatif – administration BD) ─────────────
+  pgadmin:
+    image: dpage/pgadmin4:latest
+    container_name: parc_auto_pgadmin
+    environment:
+      PGADMIN_DEFAULT_EMAIL: admin@parc.dz
+      PGADMIN_DEFAULT_PASSWORD: admin123
+    ports:
+      - "5050:80"
+    networks:
+      - parc_network
+    depends_on:
+      - db
+    restart: unless-stopped
+    profiles:
+      - tools
+
+# ── Volumes persistants ──────────────────────────────────
+volumes:
+  parc_db_data:
+    driver: local
+  parc_odoo_data:
+    driver: local
+  parc_odoo_logs:
+    driver: local
+
+# ── Réseau interne ───────────────────────────────────────
+networks:
+  parc_network:
+    driver: bridge

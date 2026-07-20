@@ -1,0 +1,145 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ══ List ══ -->
+        <record id="parc_consommation_list" model="ir.ui.view">
+            <field name="name">parc.consommation.list</field>
+            <field name="model">parc.consommation</field>
+            <field name="arch" type="xml">
+                <tree string="Consommations Carburant">
+                    <field name="name"/>
+                    <field name="vehicule_id"/>
+                    <field name="chauffeur_id"/>
+                    <field name="date_consommation"/>
+                    <field name="type_carburant"/>
+                    <field name="volume_litres" string="Volume (L)"/>
+                    <field name="prix_litre" string="Prix/L (DZD)"/>
+                    <field name="cout_total" string="Coût (DZD)"/>
+                    <field name="kilometrage_apres" string="Km Après"/>
+                    <field name="consommation_aux_100" string="L/100km"/>
+                    <field name="station"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ══ Form ══ -->
+        <record id="parc_consommation_form" model="ir.ui.view">
+            <field name="name">parc.consommation.form</field>
+            <field name="model">parc.consommation</field>
+            <field name="arch" type="xml">
+                <form string="Consommation Carburant">
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Véhicule &amp; Chauffeur">
+                                <field name="vehicule_id"/>
+                                <field name="chauffeur_id"/>
+                                <field name="date_consommation"/>
+                                <field name="type_carburant"/>
+                            </group>
+                            <group string="Carburant">
+                                <field name="volume_litres"/>
+                                <field name="prix_litre"/>
+                                <field name="cout_total" readonly="1"
+                                       string="Coût Total (DZD)"/>
+                                <field name="station"/>
+                                <field name="fournisseur_id"/>
+                                <field name="numero_bon"/>
+                            </group>
+                        </group>
+                        <group string="Kilométrage">
+                            <group>
+                                <field name="kilometrage_avant"/>
+                                <field name="kilometrage_apres"/>
+                                <field name="distance_parcourue" readonly="1"/>
+                                <field name="consommation_aux_100" readonly="1"
+                                       string="Consommation / 100 km (L)"/>
+                            </group>
+                        </group>
+                        <group string="Notes">
+                            <field name="notes" nolabel="1"/>
+                        </group>
+                    </sheet>
+                </form>
+            </field>
+        </record>
+
+        <!-- ══ Graph ══ -->
+        <record id="parc_consommation_graph" model="ir.ui.view">
+            <field name="name">parc.consommation.graph</field>
+            <field name="model">parc.consommation</field>
+            <field name="arch" type="xml">
+                <graph string="Consommations Carburant" type="bar">
+                    <field name="vehicule_id"/>
+                    <field name="cout_total" type="measure"/>
+                    <field name="volume_litres" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- ══ Pivot ══ -->
+        <record id="parc_consommation_pivot" model="ir.ui.view">
+            <field name="name">parc.consommation.pivot</field>
+            <field name="model">parc.consommation</field>
+            <field name="arch" type="xml">
+                <pivot string="Analyse des Consommations">
+                    <field name="vehicule_id" type="row"/>
+                    <field name="date_consommation" interval="month" type="col"/>
+                    <field name="cout_total" type="measure"/>
+                    <field name="volume_litres" type="measure"/>
+                </pivot>
+            </field>
+        </record>
+
+        <!-- ══ Search ══ -->
+        <record id="parc_consommation_search" model="ir.ui.view">
+            <field name="name">parc.consommation.search</field>
+            <field name="model">parc.consommation</field>
+            <field name="arch" type="xml">
+                <search string="Consommations Carburant">
+                    <field name="vehicule_id"/>
+                    <field name="chauffeur_id"/>
+                    <field name="station"/>
+                    <separator/>
+                    <filter string="Ce Mois" name="filter_mois"
+                            domain="[('date_consommation','&gt;=', (context_today()).strftime('%Y-%m-01'))]"/>
+                    <separator/>
+                    <filter string="Diesel" name="filter_diesel"
+                            domain="[('type_carburant','=','diesel')]"/>
+                    <filter string="Essence" name="filter_essence"
+                            domain="[('type_carburant','in',('essence','essence_sp'))]"/>
+                    <group string="Regrouper par">
+                        <filter string="Véhicule" name="group_vehicule"
+                                context="{'group_by': 'vehicule_id'}"/>
+                        <filter string="Chauffeur" name="group_chauffeur"
+                                context="{'group_by': 'chauffeur_id'}"/>
+                        <filter string="Type Carburant" name="group_carburant"
+                                context="{'group_by': 'type_carburant'}"/>
+                        <filter string="Mois" name="group_mois"
+                                context="{'group_by': 'date_consommation:month'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ══ Action ══ -->
+        <record id="action_parc_consommation" model="ir.actions.act_window">
+            <field name="name">Consommations Carburant</field>
+            <field name="res_model">parc.consommation</field>
+            <field name="view_mode">tree,form,graph,pivot</field>
+            <field name="search_view_id" ref="parc_consommation_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Enregistrer une consommation de carburant
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

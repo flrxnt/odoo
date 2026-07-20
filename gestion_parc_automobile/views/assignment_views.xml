@@ -1,0 +1,187 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ══ List ══ -->
+        <record id="parc_affectation_list" model="ir.ui.view">
+            <field name="name">parc.affectation.list</field>
+            <field name="model">parc.affectation</field>
+            <field name="arch" type="xml">
+                <tree string="Affectations"
+                      decoration-success="etat == 'en_cours'"
+                      decoration-muted="etat in ('terminee','annulee')">
+                    <field name="name"/>
+                    <field name="vehicule_id"/>
+                    <field name="type_affectation"/>
+                    <field name="chauffeur_id"/>
+                    <field name="direction_id"/>
+                    <field name="date_debut"/>
+                    <field name="date_fin"/>
+                    <field name="etat" widget="badge"
+                           decoration-success="etat == 'en_cours'"
+                           decoration-muted="etat == 'terminee'"
+                           decoration-danger="etat == 'annulee'"/>
+                    <field name="distance_parcourue" string="Distance (km)"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ══ Form ══ -->
+        <record id="parc_affectation_form" model="ir.ui.view">
+            <field name="name">parc.affectation.form</field>
+            <field name="model">parc.affectation</field>
+            <field name="arch" type="xml">
+                <form string="Affectation">
+                    <header>
+                        <button name="action_terminer" string="Terminer"
+                                type="object" class="btn-primary"
+                                attrs="{'invisible': [('etat', '!=', 'en_cours')]}"/>
+                        <button name="action_annuler" string="Annuler"
+                                type="object" class="btn-danger"
+                                attrs="{'invisible': [('etat', '!=', 'en_cours')]}"/>
+                        <field name="etat" widget="statusbar"
+                               statusbar_visible="en_cours,terminee"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_title">
+                            <label for="name"/>
+                            <h1>
+                                <field name="name" readonly="1"/>
+                            </h1>
+                        </div>
+                        <group>
+                            <group string="Identification">
+                                <field name="vehicule_id"/>
+                                <field name="type_affectation"/>
+                                <field name="chauffeur_id"
+                                       attrs="{'invisible': [('type_affectation', 'not in', ['chauffeur', 'mission'])]}"/>
+                                <field name="direction_id"
+                                       attrs="{'invisible': [('type_affectation', 'not in', ['service', 'mission'])]}"/>
+                            </group>
+                            <group string="Période">
+                                <field name="date_debut"/>
+                                <field name="date_fin"/>
+                                <field name="motif"/>
+                            </group>
+                        </group>
+                        <group string="Kilométrage">
+                            <group>
+                                <field name="kilometrage_depart"/>
+                                <field name="kilometrage_retour"/>
+                                <field name="distance_parcourue" readonly="1"/>
+                            </group>
+                        </group>
+                        <group string="Observations">
+                            <field name="observations" nolabel="1"/>
+                        </group>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- ══ Kanban ══ -->
+        <record id="parc_affectation_kanban" model="ir.ui.view">
+            <field name="name">parc.affectation.kanban</field>
+            <field name="model">parc.affectation</field>
+            <field name="arch" type="xml">
+                <kanban string="Affectations" default_group_by="etat">
+                    <field name="name"/>
+                    <field name="vehicule_id"/>
+                    <field name="chauffeur_id"/>
+                    <field name="etat"/>
+                    <field name="date_debut"/>
+                    <field name="date_fin"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="oe_kanban_details">
+                                    <strong><field name="name"/></strong>
+                                    <div><i class="fa fa-car me-1"/><field name="vehicule_id"/></div>
+                                    <div t-if="typeof record.chauffeur_id !== 'undefined' &amp;&amp; record.chauffeur_id.value">
+                                        <i class="fa fa-user me-1"/><field name="chauffeur_id"/>
+                                    </div>
+                                    <div><i class="fa fa-calendar me-1"/>
+                                        <field name="date_debut"/> → <field name="date_fin"/>
+                                    </div>
+                                    <div class="o_kanban_tags_section mt-1">
+                                        <span class="badge rounded-pill"
+                                              t-attf-class="#{record.etat.raw_value == 'en_cours' ? 'text-bg-success' : record.etat.raw_value == 'terminee' ? 'text-bg-secondary' : 'text-bg-danger'}">
+                                            <field name="etat"/>
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- ══ Calendar ══ -->
+        <record id="parc_affectation_calendar" model="ir.ui.view">
+            <field name="name">parc.affectation.calendar</field>
+            <field name="model">parc.affectation</field>
+            <field name="arch" type="xml">
+                <calendar string="Calendrier des Affectations"
+                          date_start="date_debut"
+                          date_stop="date_fin"
+                          color="vehicule_id"
+                          quick_add="false">
+                    <field name="name"/>
+                    <field name="vehicule_id"/>
+                    <field name="chauffeur_id"/>
+                </calendar>
+            </field>
+        </record>
+
+        <!-- ══ Search ══ -->
+        <record id="parc_affectation_search" model="ir.ui.view">
+            <field name="name">parc.affectation.search</field>
+            <field name="model">parc.affectation</field>
+            <field name="arch" type="xml">
+                <search string="Affectations">
+                    <field name="name"/>
+                    <field name="vehicule_id"/>
+                    <field name="chauffeur_id"/>
+                    <separator/>
+                    <filter string="En Cours" name="filter_en_cours"
+                            domain="[('etat','=','en_cours')]"/>
+                    <filter string="Terminées" name="filter_terminee"
+                            domain="[('etat','=','terminee')]"/>
+                    <filter string="Annulées" name="filter_annulee"
+                            domain="[('etat','=','annulee')]"/>
+                    <group string="Regrouper par">
+                        <filter string="Véhicule" name="group_vehicule"
+                                context="{'group_by': 'vehicule_id'}"/>
+                        <filter string="Chauffeur" name="group_chauffeur"
+                                context="{'group_by': 'chauffeur_id'}"/>
+                        <filter string="Type" name="group_type"
+                                context="{'group_by': 'type_affectation'}"/>
+                        <filter string="État" name="group_etat"
+                                context="{'group_by': 'etat'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ══ Action ══ -->
+        <record id="action_parc_affectation" model="ir.actions.act_window">
+            <field name="name">Affectations</field>
+            <field name="res_model">parc.affectation</field>
+            <field name="view_mode">tree,kanban,form,calendar</field>
+            <field name="search_view_id" ref="parc_affectation_search"/>
+            <field name="context">{'search_default_filter_en_cours': 1}</field>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Créer une nouvelle affectation
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

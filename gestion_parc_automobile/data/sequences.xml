@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data noupdate="1">
+
+        <record id="parc_vehicule_sequence" model="ir.sequence">
+            <field name="name">Séquence Véhicule</field>
+            <field name="code">parc.vehicule.sequence</field>
+            <field name="prefix">VEH/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="use_date_range">True</field>
+        </record>
+
+        <record id="parc_chauffeur_sequence" model="ir.sequence">
+            <field name="name">Séquence Chauffeur</field>
+            <field name="code">parc.chauffeur.sequence</field>
+            <field name="prefix">CHAUF/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="use_date_range">True</field>
+        </record>
+
+        <record id="parc_affectation_sequence" model="ir.sequence">
+            <field name="name">Séquence Affectation</field>
+            <field name="code">parc.affectation.sequence</field>
+            <field name="prefix">AFF/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="use_date_range">True</field>
+        </record>
+
+        <record id="parc_entretien_sequence" model="ir.sequence">
+            <field name="name">Séquence Entretien</field>
+            <field name="code">parc.entretien.sequence</field>
+            <field name="prefix">ENT/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="use_date_range">True</field>
+        </record>
+
+        <record id="parc_consommation_sequence" model="ir.sequence">
+            <field name="name">Séquence Consommation Carburant</field>
+            <field name="code">parc.consommation.sequence</field>
+            <field name="prefix">CONSO/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="use_date_range">True</field>
+        </record>
+
+        <record id="parc_assurance_sequence" model="ir.sequence">
+            <field name="name">Séquence Assurance</field>
+            <field name="code">parc.assurance.sequence</field>
+            <field name="prefix">ASSUR/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="use_date_range">True</field>
+        </record>
+
+        <record id="parc_visite_technique_sequence" model="ir.sequence">
+            <field name="name">Séquence Visite Technique</field>
+            <field name="code">parc.visite.technique.sequence</field>
+            <field name="prefix">VT/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="use_date_range">True</field>
+        </record>
+
+        <record id="parc_sinistre_sequence" model="ir.sequence">
+            <field name="name">Séquence Sinistre</field>
+            <field name="code">parc.sinistre.sequence</field>
+            <field name="prefix">SIN/%(year)s/</field>
+            <field name="padding">5</field>
+            <field name="use_date_range">True</field>
+        </record>
+
+        <record id="parc_fournisseur_sequence" model="ir.sequence">
+            <field name="name">Séquence Fournisseur</field>
+            <field name="code">parc.fournisseur.sequence</field>
+            <field name="prefix">FOUR/</field>
+            <field name="padding">5</field>
+        </record>
+
+    </data>
+</odoo>

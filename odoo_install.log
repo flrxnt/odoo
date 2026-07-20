@@ -1,0 +1,230 @@
+2026-07-19 22:06:34,424 7 WARNING ? py.warnings: /usr/lib/python3/dist-packages/odoo/tools/config.py:586: DeprecationWarning: The longpolling-port is a deprecated alias to the gevent-port option, please use the latter.
+  File "/usr/bin/odoo", line 8, in <module>
+    odoo.cli.main()
+  File "/usr/lib/python3/dist-packages/odoo/cli/command.py", line 66, in main
+    o.run(args)
+  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 187, in run
+    main(args)
+  File "/usr/lib/python3/dist-packages/odoo/cli/server.py", line 134, in main
+    odoo.tools.config.parse_config(args)
+  File "/usr/lib/python3/dist-packages/odoo/tools/config.py", line 389, in parse_config
+    self._warn_deprecated_options()
+  File "/usr/lib/python3/dist-packages/odoo/tools/config.py", line 586, in _warn_deprecated_options
+    warnings.warn(
+ 
+2026-07-19 22:06:34,424 7 INFO ? odoo: Odoo version 16.0-20250909 
+2026-07-19 22:06:34,424 7 INFO ? odoo: Using configuration file at /etc/odoo/odoo.conf 
+2026-07-19 22:06:34,425 7 INFO ? odoo: addons paths: ['/usr/lib/python3/dist-packages/odoo/addons', '/var/lib/odoo/.local/share/Odoo/addons/16.0', '/mnt/extra-addons'] 
+2026-07-19 22:06:34,425 7 INFO ? odoo: database: odoo@db:5432 
+2026-07-19 22:06:34,485 7 INFO ? odoo.addons.base.models.ir_actions_report: Will use the Wkhtmltopdf binary at /usr/local/bin/wkhtmltopdf 
+2026-07-19 22:06:34,571 7 INFO parc_automobile odoo.modules.loading: loading 1 modules... 
+2026-07-19 22:06:34,575 7 INFO parc_automobile odoo.modules.loading: 1 modules loaded in 0.00s, 0 queries (+0 extra) 
+2026-07-19 22:06:34,585 7 INFO parc_automobile odoo.modules.loading: updating modules list 
+2026-07-19 22:06:34,586 7 INFO parc_automobile odoo.addons.base.models.ir_module: ALLOW access to module.update_list on [] to user __system__ #1 via n/a 
+2026-07-19 22:06:34,939 7 INFO parc_automobile odoo.addons.base.models.ir_module: ALLOW access to module.button_install on ['Gestion Parc Automobile'] to user __system__ #1 via n/a 
+2026-07-19 22:06:35,153 7 INFO parc_automobile odoo.modules.loading: loading 24 modules... 
+2026-07-19 22:06:35,234 7 INFO parc_automobile odoo.modules.loading: 24 modules loaded in 0.08s, 0 queries (+0 extra) 
+2026-07-19 22:06:35,235 7 INFO parc_automobile odoo.modules.loading: loading 25 modules... 
+2026-07-19 22:06:35,235 7 INFO parc_automobile odoo.modules.loading: Loading module gestion_parc_automobile (16/25) 
+2026-07-19 22:06:35,279 7 WARNING parc_automobile odoo.fields: Field parc.consommation.vehicule_id: unknown parameter 'tracking', if this is an actual parameter you may want to override the method _valid_field_parameter on the relevant model in order to allow it 
+2026-07-19 22:06:35,279 7 WARNING parc_automobile odoo.fields: Field parc.cout.exploitation.vehicule_id: unknown parameter 'tracking', if this is an actual parameter you may want to override the method _valid_field_parameter on the relevant model in order to allow it 
+2026-07-19 22:06:35,285 7 INFO parc_automobile odoo.modules.registry: module gestion_parc_automobile: creating or updating database tables 
+2026-07-19 22:06:35,519 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/security/security_groups.xml 
+2026-07-19 22:06:35,574 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/security/ir.model.access.csv 
+2026-07-19 22:06:35,596 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/data/sequences.xml 
+2026-07-19 22:06:35,607 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/views/vehicle_category_views.xml 
+2026-07-19 22:06:35,619 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/views/direction_views.xml 
+2026-07-19 22:06:35,627 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/views/supplier_views.xml 
+2026-07-19 22:06:35,639 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/views/vehicle_views.xml 
+2026-07-19 22:06:35,653 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-tag me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/vehicle_views.xml',
+ 'line': 28,
+ 'name': 'parc.vehicule.kanban',
+ 'view': ir.ui.view(637,),
+ 'view.model': 'parc.vehicule',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_vehicule_kanban'} 
+2026-07-19 22:06:35,653 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-user me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/vehicle_views.xml',
+ 'line': 32,
+ 'name': 'parc.vehicule.kanban',
+ 'view': ir.ui.view(637,),
+ 'view.model': 'parc.vehicule',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_vehicule_kanban'} 
+2026-07-19 22:06:35,653 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-tachometer me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/vehicle_views.xml',
+ 'line': 36,
+ 'name': 'parc.vehicule.kanban',
+ 'view': ir.ui.view(637,),
+ 'view.model': 'parc.vehicule',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_vehicule_kanban'} 
+2026-07-19 22:06:35,663 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/views/driver_views.xml 
+2026-07-19 22:06:35,673 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-car me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/driver_views.xml',
+ 'line': 21,
+ 'name': 'parc.chauffeur.kanban',
+ 'view': ir.ui.view(643,),
+ 'view.model': 'parc.chauffeur',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_chauffeur_kanban'} 
+2026-07-19 22:06:35,680 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/views/assignment_views.xml 
+2026-07-19 22:06:35,688 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-car me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/assignment_views.xml',
+ 'line': 14,
+ 'name': 'parc.affectation.kanban',
+ 'view': ir.ui.view(648,),
+ 'view.model': 'parc.affectation',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_affectation_kanban'} 
+2026-07-19 22:06:35,689 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-user me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/assignment_views.xml',
+ 'line': 16,
+ 'name': 'parc.affectation.kanban',
+ 'view': ir.ui.view(648,),
+ 'view.model': 'parc.affectation',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_affectation_kanban'} 
+2026-07-19 22:06:35,689 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-calendar me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/assignment_views.xml',
+ 'line': 18,
+ 'name': 'parc.affectation.kanban',
+ 'view': ir.ui.view(648,),
+ 'view.model': 'parc.affectation',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_affectation_kanban'} 
+2026-07-19 22:06:35,695 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/views/maintenance_views.xml 
+2026-07-19 22:06:35,705 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-car me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/maintenance_views.xml',
+ 'line': 14,
+ 'name': 'parc.entretien.kanban',
+ 'view': ir.ui.view(653,),
+ 'view.model': 'parc.entretien',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_entretien_kanban'} 
+2026-07-19 22:06:35,705 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-wrench me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/maintenance_views.xml',
+ 'line': 15,
+ 'name': 'parc.entretien.kanban',
+ 'view': ir.ui.view(653,),
+ 'view.model': 'parc.entretien',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_entretien_kanban'} 
+2026-07-19 22:06:35,705 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-calendar me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/maintenance_views.xml',
+ 'line': 16,
+ 'name': 'parc.entretien.kanban',
+ 'view': ir.ui.view(653,),
+ 'view.model': 'parc.entretien',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_entretien_kanban'} 
+2026-07-19 22:06:35,715 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/views/fuel_consumption_views.xml 
+2026-07-19 22:06:35,728 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/views/insurance_views.xml 
+2026-07-19 22:06:35,738 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-car me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/insurance_views.xml',
+ 'line': 15,
+ 'name': 'parc.assurance.kanban',
+ 'view': ir.ui.view(665,),
+ 'view.model': 'parc.assurance',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_assurance_kanban'} 
+2026-07-19 22:06:35,738 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-building me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/insurance_views.xml',
+ 'line': 16,
+ 'name': 'parc.assurance.kanban',
+ 'view': ir.ui.view(665,),
+ 'view.model': 'parc.assurance',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_assurance_kanban'} 
+2026-07-19 22:06:35,745 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/views/technical_visit_views.xml 
+2026-07-19 22:06:35,756 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/views/accident_views.xml 
+2026-07-19 22:06:35,765 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-car me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/accident_views.xml',
+ 'line': 14,
+ 'name': 'parc.sinistre.kanban',
+ 'view': ir.ui.view(674,),
+ 'view.model': 'parc.sinistre',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_sinistre_kanban'} 
+2026-07-19 22:06:35,766 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-exclamation-triangle me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/accident_views.xml',
+ 'line': 15,
+ 'name': 'parc.sinistre.kanban',
+ 'view': ir.ui.view(674,),
+ 'view.model': 'parc.sinistre',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_sinistre_kanban'} 
+2026-07-19 22:06:35,766 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-calendar me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/accident_views.xml',
+ 'line': 16,
+ 'name': 'parc.sinistre.kanban',
+ 'view': ir.ui.view(674,),
+ 'view.model': 'parc.sinistre',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_sinistre_kanban'} 
+2026-07-19 22:06:35,772 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/views/exploitation_cost_views.xml 
+2026-07-19 22:06:35,783 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/views/dashboard_views.xml 
+2026-07-19 22:06:35,789 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-user me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/dashboard_views.xml',
+ 'line': 29,
+ 'name': 'parc.vehicule.dashboard.kanban',
+ 'view': ir.ui.view(682,),
+ 'view.model': 'parc.vehicule',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_dashboard_kanban'} 
+2026-07-19 22:06:35,789 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-tachometer me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/dashboard_views.xml',
+ 'line': 33,
+ 'name': 'parc.vehicule.dashboard.kanban',
+ 'view': ir.ui.view(682,),
+ 'view.model': 'parc.vehicule',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_dashboard_kanban'} 
+2026-07-19 22:06:35,789 7 WARNING parc_automobile odoo.addons.base.models.ir_ui_view: A <i> with fa class (fa fa-money me-1) must have title in its tag, parents, descendants or have text
+View error context:
+{'file': '/mnt/extra-addons/gestion_parc_automobile/views/dashboard_views.xml',
+ 'line': 41,
+ 'name': 'parc.vehicule.dashboard.kanban',
+ 'view': ir.ui.view(682,),
+ 'view.model': 'parc.vehicule',
+ 'view.parent': ir.ui.view(),
+ 'xmlid': 'parc_dashboard_kanban'} 
+2026-07-19 22:06:35,795 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/views/menu_views.xml 
+2026-07-19 22:06:35,854 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/reports/report_vehicle.xml 
+2026-07-19 22:06:35,862 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/reports/report_maintenance.xml 
+2026-07-19 22:06:35,869 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/reports/report_insurance.xml 
+2026-07-19 22:06:35,874 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/reports/report_exploitation_cost.xml 
+2026-07-19 22:06:35,879 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/data/automated_actions.xml 
+2026-07-19 22:06:35,894 7 INFO parc_automobile odoo.modules.loading: Module gestion_parc_automobile: loading demo 
+2026-07-19 22:06:35,895 7 INFO parc_automobile odoo.modules.loading: loading gestion_parc_automobile/data/demo_data.xml 
+2026-07-19 22:06:36,159 7 INFO parc_automobile odoo.addons.base.models.ir_module: module gestion_parc_automobile: no translation for language fr 
+2026-07-19 22:06:36,170 7 WARNING parc_automobile odoo.modules.loading: The models ['parc.report.wizard'] have no access rules in module gestion_parc_automobile, consider adding some, like:
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+gestion_parc_automobile.access_parc_report_wizard,access_parc_report_wizard,gestion_parc_automobile.model_parc_report_wizard,base.group_user,1,0,0,0 
+2026-07-19 22:06:36,176 7 INFO parc_automobile odoo.modules.loading: Module gestion_parc_automobile loaded in 0.94s, 1604 queries (+1604 other) 
+2026-07-19 22:06:36,177 7 INFO parc_automobile odoo.modules.loading: 25 modules loaded in 0.94s, 1604 queries (+1604 extra) 
+2026-07-19 22:06:36,193 7 WARNING parc_automobile odoo.fields: Field parc.consommation.vehicule_id: unknown parameter 'tracking', if this is an actual parameter you may want to override the method _valid_field_parameter on the relevant model in order to allow it 
+2026-07-19 22:06:36,193 7 WARNING parc_automobile odoo.fields: Field parc.cout.exploitation.vehicule_id: unknown parameter 'tracking', if this is an actual parameter you may want to override the method _valid_field_parameter on the relevant model in order to allow it 
+2026-07-19 22:06:36,216 7 WARNING parc_automobile odoo.fields: Field parc.consommation.vehicule_id: unknown parameter 'tracking', if this is an actual parameter you may want to override the method _valid_field_parameter on the relevant model in order to allow it 
+2026-07-19 22:06:36,216 7 WARNING parc_automobile odoo.fields: Field parc.cout.exploitation.vehicule_id: unknown parameter 'tracking', if this is an actual parameter you may want to override the method _valid_field_parameter on the relevant model in order to allow it 
+2026-07-19 22:06:36,354 7 INFO parc_automobile odoo.modules.loading: Modules loaded. 
+2026-07-19 22:06:36,357 7 INFO parc_automobile odoo.modules.registry: Registry loaded in 1.795s 
+2026-07-19 22:06:36,357 7 INFO parc_automobile odoo.service.server: Stopping gracefully 

@@ -1,0 +1,258 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ══ List ══ -->
+        <record id="parc_chauffeur_list" model="ir.ui.view">
+            <field name="name">parc.chauffeur.list</field>
+            <field name="model">parc.chauffeur</field>
+            <field name="arch" type="xml">
+                <tree string="Chauffeurs"
+                      decoration-danger="permis_expire == True"
+                      decoration-warning="jours_avant_expiration_permis &lt;= 30 and jours_avant_expiration_permis &gt;= 0">
+                    <field name="reference"/>
+                    <field name="name"/>
+                    <field name="matricule_employe"/>
+                    <field name="categorie_permis"/>
+                    <field name="date_expiration_permis"/>
+                    <field name="jours_avant_expiration_permis" optional="show"/>
+                    <field name="direction_id"/>
+                    <field name="etat" widget="badge"
+                           decoration-success="etat == 'actif'"
+                           decoration-warning="etat == 'suspendu'"
+                           decoration-danger="etat == 'inactif'"/>
+                    <field name="vehicule_actuel_id"/>
+                    <field name="permis_expire" invisible="1"/>
+                </tree>
+            </field>
+        </record>
+
+        <!-- ══ Form ══ -->
+        <record id="parc_chauffeur_form" model="ir.ui.view">
+            <field name="name">parc.chauffeur.form</field>
+            <field name="model">parc.chauffeur</field>
+            <field name="arch" type="xml">
+                <form string="Chauffeur">
+                    <header>
+                        <field name="etat" widget="statusbar"
+                               statusbar_visible="actif,suspendu,inactif"/>
+                    </header>
+                    <sheet>
+                        <div class="oe_button_box" name="button_box">
+                            <button name="action_view_affectations"
+                                    type="object" class="oe_stat_button"
+                                    icon="fa-exchange">
+                                <field name="affectation_count" widget="statinfo"
+                                       string="Affectations"/>
+                            </button>
+                            <button name="action_view_sinistres"
+                                    type="object" class="oe_stat_button"
+                                    icon="fa-exclamation-triangle">
+                                <field name="sinistre_count" widget="statinfo"
+                                       string="Sinistres"/>
+                            </button>
+                        </div>
+                        <field name="photo" widget="image"
+                               class="oe_avatar"
+                               options="{'preview_image': 'photo'}"/>
+                        <div class="oe_title">
+                            <label for="name" string="Nom &amp; Prénom"/>
+                            <h1>
+                                <field name="name" placeholder="Nom complet"/>
+                            </h1>
+                            <h4>
+                                <field name="reference" readonly="1"/>
+                            </h4>
+                        </div>
+                        <group>
+                            <group>
+                                <field name="matricule_employe"/>
+                                <field name="direction_id"/>
+                                <field name="vehicule_actuel_id" readonly="1"/>
+                            </group>
+                            <group>
+                                <field name="etat"/>
+                                <field name="active"/>
+                            </group>
+                        </group>
+                        <notebook>
+                            <page string="Informations Personnelles" name="perso">
+                                <group>
+                                    <group string="État Civil">
+                                        <field name="date_naissance"/>
+                                        <field name="lieu_naissance"/>
+                                        <field name="nationalite"/>
+                                        <field name="cin"/>
+                                    </group>
+                                    <group string="Coordonnées">
+                                        <field name="adresse"/>
+                                        <field name="ville"/>
+                                        <field name="telephone"/>
+                                        <field name="mobile"/>
+                                        <field name="email" widget="email"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Permis de Conduire" name="permis">
+                                <group>
+                                    <group string="Informations Permis">
+                                        <field name="numero_permis"/>
+                                        <field name="categorie_permis"/>
+                                        <field name="date_obtention_permis"/>
+                                        <field name="date_expiration_permis"/>
+                                    </group>
+                                    <group string="État du Permis">
+                                        <field name="permis_expire" readonly="1"/>
+                                        <field name="jours_avant_expiration_permis"
+                                               readonly="1"/>
+                                    </group>
+                                </group>
+                            </page>
+                            <page string="Affectations" name="affectations">
+                                <field name="affectation_ids" mode="tree"
+                                       context="{'default_chauffeur_id': active_id}">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="vehicule_id"/>
+                                        <field name="type_affectation"/>
+                                        <field name="date_debut"/>
+                                        <field name="date_fin"/>
+                                        <field name="etat" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Sinistres" name="sinistres">
+                                <field name="sinistre_ids" mode="tree"
+                                       context="{'default_chauffeur_id': active_id}">
+                                    <tree>
+                                        <field name="name"/>
+                                        <field name="date_sinistre"/>
+                                        <field name="vehicule_id"/>
+                                        <field name="type_sinistre"/>
+                                        <field name="gravite" widget="badge"/>
+                                        <field name="etat" widget="badge"/>
+                                    </tree>
+                                </field>
+                            </page>
+                            <page string="Notes" name="notes">
+                                <field name="notes" nolabel="1"/>
+                            </page>
+                        </notebook>
+                    </sheet>
+                    <div class="oe_chatter">
+                        <field name="message_follower_ids"/>
+                        <field name="activity_ids"/>
+                        <field name="message_ids"/>
+                    </div>
+                </form>
+            </field>
+        </record>
+
+        <!-- ══ Kanban ══ -->
+        <record id="parc_chauffeur_kanban" model="ir.ui.view">
+            <field name="name">parc.chauffeur.kanban</field>
+            <field name="model">parc.chauffeur</field>
+            <field name="arch" type="xml">
+                <kanban string="Chauffeurs">
+                    <field name="id"/>
+                    <field name="name"/>
+                    <field name="photo"/>
+                    <field name="etat"/>
+                    <field name="categorie_permis"/>
+                    <field name="vehicule_actuel_id"/>
+                    <field name="permis_expire"/>
+                    <templates>
+                        <t t-name="kanban-box">
+                            <div class="oe_kanban_global_click">
+                                <div class="o_kanban_image">
+                                    <img t-att-src="kanban_image('parc.chauffeur', 'photo', record.id.raw_value)"
+                                         alt="Photo" class="o_image_64_contain"/>
+                                </div>
+                                <div class="oe_kanban_details">
+                                    <strong class="o_kanban_record_title">
+                                        <field name="name"/>
+                                    </strong>
+                                    <div>Permis : <field name="categorie_permis"/></div>
+                                    <div t-if="typeof record.vehicule_actuel_id !== 'undefined' &amp;&amp; record.vehicule_actuel_id.value">
+                                        <i class="fa fa-car me-1"/>
+                                        <field name="vehicule_actuel_id"/>
+                                    </div>
+                                    <div class="o_kanban_tags_section mt-1">
+                                        <span class="badge rounded-pill"
+                                              t-attf-class="#{record.etat.raw_value == 'actif' ? 'text-bg-success' : record.etat.raw_value == 'suspendu' ? 'text-bg-warning' : 'text-bg-danger'}">
+                                            <field name="etat"/>
+                                        </span>
+                                        <span t-if="record.permis_expire.raw_value"
+                                              class="badge rounded-pill text-bg-danger ms-1">
+                                            Permis expiré
+                                        </span>
+                                    </div>
+                                </div>
+                            </div>
+                        </t>
+                    </templates>
+                </kanban>
+            </field>
+        </record>
+
+        <!-- ══ Graph ══ -->
+        <record id="parc_chauffeur_graph" model="ir.ui.view">
+            <field name="name">parc.chauffeur.graph</field>
+            <field name="model">parc.chauffeur</field>
+            <field name="arch" type="xml">
+                <graph string="Chauffeurs par État" type="bar">
+                    <field name="etat"/>
+                    <field name="affectation_count" type="measure"/>
+                </graph>
+            </field>
+        </record>
+
+        <!-- ══ Search ══ -->
+        <record id="parc_chauffeur_search" model="ir.ui.view">
+            <field name="name">parc.chauffeur.search</field>
+            <field name="model">parc.chauffeur</field>
+            <field name="arch" type="xml">
+                <search string="Chauffeurs">
+                    <field name="name" string="Nom"/>
+                    <field name="numero_permis"/>
+                    <field name="matricule_employe"/>
+                    <field name="direction_id"/>
+                    <separator/>
+                    <filter string="Actifs" name="filter_actif"
+                            domain="[('etat','=','actif')]"/>
+                    <filter string="Permis Expiré" name="filter_permis_expire"
+                            domain="[('permis_expire','=',True)]"/>
+                    <filter string="Permis Proche Expiration (30j)"
+                            name="filter_permis_proche"
+                            domain="[('jours_avant_expiration_permis','&lt;=',30),
+                                     ('jours_avant_expiration_permis','&gt;=',0)]"/>
+                    <separator/>
+                    <filter string="Archivés" name="filter_archived"
+                            domain="[('active','=',False)]"/>
+                    <group string="Regrouper par">
+                        <filter string="Direction" name="group_direction"
+                                context="{'group_by': 'direction_id'}"/>
+                        <filter string="État" name="group_etat"
+                                context="{'group_by': 'etat'}"/>
+                        <filter string="Catégorie Permis" name="group_permis"
+                                context="{'group_by': 'categorie_permis'}"/>
+                    </group>
+                </search>
+            </field>
+        </record>
+
+        <!-- ══ Action ══ -->
+        <record id="action_parc_chauffeur" model="ir.actions.act_window">
+            <field name="name">Chauffeurs</field>
+            <field name="res_model">parc.chauffeur</field>
+            <field name="view_mode">tree,kanban,form,graph</field>
+            <field name="search_view_id" ref="parc_chauffeur_search"/>
+            <field name="help" type="html">
+                <p class="o_view_nocontent_smiling_face">
+                    Enregistrer votre premier chauffeur
+                </p>
+            </field>
+        </record>
+
+    </data>
+</odoo>

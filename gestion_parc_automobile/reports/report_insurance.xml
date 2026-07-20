@@ -1,0 +1,164 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+
+        <!-- ══ Action Rapport ══ -->
+        <record id="action_report_assurance" model="ir.actions.report">
+            <field name="name">Rapport d'Assurance</field>
+            <field name="model">parc.assurance</field>
+            <field name="report_type">qweb-pdf</field>
+            <field name="report_name">gestion_parc_automobile.report_assurance_template</field>
+            <field name="report_file">gestion_parc_automobile.report_assurance_template</field>
+            <field name="binding_model_id" ref="model_parc_assurance"/>
+            <field name="binding_type">report</field>
+            <field name="paperformat_id" ref="base.paperformat_euro"/>
+        </record>
+
+        <!-- ══ Template QWeb ══ -->
+        <template id="report_assurance_template">
+            <t t-call="web.html_container">
+                <t t-foreach="docs" t-as="doc">
+                    <t t-call="web.external_layout">
+                        <div class="page">
+                            <div class="text-center mb-4">
+                                <h2 class="text-primary">ATTESTATION D'ASSURANCE VÉHICULE</h2>
+                                <h4><t t-esc="doc.name"/></h4>
+                                <hr class="border-primary"/>
+                            </div>
+
+                            <div class="row mb-3">
+                                <div class="col-6">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-primary">
+                                            <tr><th colspan="2">VÉHICULE ASSURÉ</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-bold">Immatriculation</td>
+                                                <td><t t-esc="doc.vehicule_id.name"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Marque / Modèle</td>
+                                                <td>
+                                                    <t t-esc="doc.vehicule_id.marque"/>
+                                                    <t t-esc="' '"/>
+                                                    <t t-esc="doc.vehicule_id.modele"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Année</td>
+                                                <td><t t-esc="doc.vehicule_id.annee_fabrication"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">N° Châssis</td>
+                                                <td><t t-esc="doc.vehicule_id.numero_chassis or '—'"/></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                                <div class="col-6">
+                                    <table class="table table-bordered table-sm">
+                                        <thead class="table-primary">
+                                            <tr><th colspan="2">POLICE D'ASSURANCE</th></tr>
+                                        </thead>
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-bold">Compagnie</td>
+                                                <td><t t-esc="doc.compagnie_assurance"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">N° Police</td>
+                                                <td class="fw-bold text-primary">
+                                                    <t t-esc="doc.numero_police"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Type</td>
+                                                <td><t t-esc="doc.type_assurance"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Date de Début</td>
+                                                <td><t t-esc="doc.date_debut"/></td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Date d'Expiration</td>
+                                                <td class="fw-bold">
+                                                    <t t-esc="doc.date_expiration"/>
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Prime Annuelle</td>
+                                                <td>
+                                                    <t t-esc="'{:,.2f}'.format(doc.prime_annuelle)"/> DZD
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">Franchise</td>
+                                                <td>
+                                                    <t t-esc="'{:,.2f}'.format(doc.franchise)"/> DZD
+                                                </td>
+                                            </tr>
+                                            <tr>
+                                                <td class="fw-bold">État</td>
+                                                <td>
+                                                    <span t-attf-class="badge bg-#{
+                                                        'success' if doc.etat == 'active' else
+                                                        'danger' if doc.etat == 'expiree' else 'warning'
+                                                    }">
+                                                        <t t-esc="doc.etat"/>
+                                                    </span>
+                                                </td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <!-- Garanties -->
+                            <t t-if="doc.garanties">
+                                <div class="mb-3">
+                                    <h5 class="text-primary">Garanties Couvertes</h5>
+                                    <div class="border p-2 bg-light">
+                                        <t t-esc="doc.garanties"/>
+                                    </div>
+                                </div>
+                            </t>
+
+                            <!-- Contact agent -->
+                            <t t-if="doc.agent_contact">
+                                <div class="mb-3">
+                                    <h5 class="text-primary">Contact Agent</h5>
+                                    <table class="table table-bordered table-sm">
+                                        <tbody>
+                                            <tr>
+                                                <td class="fw-bold">Nom Agent</td>
+                                                <td><t t-esc="doc.agent_contact"/></td>
+                                                <td class="fw-bold">Téléphone</td>
+                                                <td><t t-esc="doc.telephone_agent or '—'"/></td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </t>
+
+                            <!-- Signatures -->
+                            <div class="row mt-5">
+                                <div class="col-6 text-center">
+                                    <p>Le Responsable Parc</p>
+                                    <br/><br/>
+                                    <p>____________________</p>
+                                </div>
+                                <div class="col-6 text-center">
+                                    <p>L'Agent d'Assurance</p>
+                                    <br/><br/>
+                                    <p>____________________</p>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </t>
+            </t>
+        </template>
+
+    </data>
+</odoo>
