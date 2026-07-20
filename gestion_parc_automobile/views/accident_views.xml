@@ -19,9 +19,9 @@
                     <field name="gravite" widget="badge"
                            decoration-warning="gravite == 'mineur'"
                            decoration-danger="gravite in ('majeur','perte_totale')"/>
-                    <field name="cout_reparation" string="Coût Réparation (DZD)"/>
-                    <field name="montant_indemnisation" string="Indemnisation (DZD)"/>
-                    <field name="solde_a_charge" string="À Charge (DZD)"/>
+                    <field name="cout_reparation" string="Coût Réparation (FCFA)"/>
+                    <field name="montant_indemnisation" string="Indemnisation (FCFA)"/>
+                    <field name="solde_a_charge" string="À Charge (FCFA)"/>
                     <field name="etat" widget="badge"/>
                 </tree>
             </field>
@@ -78,11 +78,11 @@
                         <group string="Aspect Financier">
                             <group>
                                 <field name="cout_reparation"
-                                       string="Coût de Réparation (DZD)"/>
+                                       string="Coût de Réparation (FCFA)"/>
                                 <field name="montant_indemnisation"
-                                       string="Montant Indemnisation (DZD)"/>
+                                       string="Montant Indemnisation (FCFA)"/>
                                 <field name="solde_a_charge" readonly="1"
-                                       string="Solde à Charge Entreprise (DZD)"/>
+                                       string="Solde à Charge Entreprise (FCFA)"/>
                             </group>
                         </group>
                         <group string="Observations">

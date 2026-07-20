@@ -34,9 +34,9 @@ class ParcConsommation(models.Model):
         string='Type de Carburant', required=True, default='diesel',
     )
     volume_litres = fields.Float(string='Volume (L)', required=True)
-    prix_litre = fields.Float(string='Prix / Litre (DZD)', required=True)
+    prix_litre = fields.Float(string='Prix / Litre (FCFA)', required=True)
     cout_total = fields.Float(
-        string='Coût Total (DZD)',
+        string='Coût Total (FCFA)',
         compute='_compute_cout', store=True,
     )
     kilometrage_avant = fields.Float(string='Kilométrage Avant (km)')

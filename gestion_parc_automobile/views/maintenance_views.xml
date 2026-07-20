@@ -21,7 +21,7 @@
                     <field name="date_entretien"/>
                     <field name="date_prochaine_entretien"/>
                     <field name="fournisseur_id"/>
-                    <field name="cout_total" string="Coût Total (DZD)"/>
+                    <field name="cout_total" string="Coût Total (FCFA)"/>
                     <field name="etat" widget="badge"
                            decoration-warning="etat == 'planifie'"
                            decoration-info="etat == 'en_cours'"
@@ -89,10 +89,10 @@
                         </group>
                         <group string="Coûts">
                             <group>
-                                <field name="cout_main_oeuvre" string="Main d'Œuvre (DZD)"/>
-                                <field name="cout_pieces" readonly="1" string="Pièces (DZD)"/>
+                                <field name="cout_main_oeuvre" string="Main d'Œuvre (FCFA)"/>
+                                <field name="cout_pieces" readonly="1" string="Pièces (FCFA)"/>
                                 <field name="cout_total" readonly="1"
-                                       string="COÛT TOTAL (DZD)"/>
+                                       string="COÛT TOTAL (FCFA)"/>
                             </group>
                         </group>
                         <group string="Notes">
@@ -129,7 +129,7 @@
                                     <div><i class="fa fa-wrench me-1"/><field name="type_entretien"/> – <field name="nature_entretien"/></div>
                                     <div><i class="fa fa-calendar me-1"/><field name="date_entretien"/></div>
                                     <div class="fw-bold">
-                                        <field name="cout_total"/> DZD
+                                        <field name="cout_total"/> FCFA
                                     </div>
                                 </div>
                             </div>

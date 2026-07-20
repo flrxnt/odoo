@@ -19,7 +19,7 @@
                            decoration-success="resultat == 'favorable'"
                            decoration-danger="resultat == 'defavorable'"
                            decoration-warning="resultat == 'avec_reserves'"/>
-                    <field name="cout" string="Coût (DZD)"/>
+                    <field name="cout" string="Coût (FCFA)"/>
                     <field name="etat" widget="badge"
                            decoration-info="etat == 'planifiee'"
                            decoration-success="etat == 'realisee'"
@@ -66,7 +66,7 @@
                                 <field name="organisme_controle"/>
                                 <field name="numero_rapport"/>
                                 <field name="resultat"/>
-                                <field name="cout" string="Coût (DZD)"/>
+                                <field name="cout" string="Coût (FCFA)"/>
                             </group>
                             <group string="Prochaine Visite">
                                 <field name="date_prochaine_visite"/>
