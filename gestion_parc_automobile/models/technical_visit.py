@@ -43,7 +43,7 @@ class ParcVisiteTechnique(models.Model):
         string='État', default='planifiee',
         compute='_compute_etat', store=True, tracking=True,
     )
-    cout = fields.Float(string='Coût (DZD)')
+    cout = fields.Float(string='Coût (FCFA)')
     observations = fields.Text(string='Observations')
     active = fields.Boolean(default=True)
 

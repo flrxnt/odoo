@@ -39,13 +39,13 @@ class ParcAssurance(models.Model):
         string="Date d'Expiration", required=True, tracking=True,
     )
     prime_annuelle = fields.Float(
-        string='Prime Annuelle (DZD)', required=True,
+        string='Prime Annuelle (FCFA)', required=True,
     )
     prime_mensuelle = fields.Float(
-        string='Prime Mensuelle (DZD)',
+        string='Prime Mensuelle (FCFA)',
         compute='_compute_prime_mensuelle', store=True,
     )
-    franchise = fields.Float(string='Franchise (DZD)')
+    franchise = fields.Float(string='Franchise (FCFA)')
     garanties = fields.Text(string='Garanties Couvertes')
     etat = fields.Selection(
         [

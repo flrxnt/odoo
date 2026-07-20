@@ -29,7 +29,7 @@
                     <field name="kilometrage_actuel" string="Km"/>
                     <field name="type_carburant" optional="hide"/>
                     <field name="date_acquisition" optional="hide"/>
-                    <field name="cout_total_global" optional="hide" string="Coût Total (DZD)"/>
+                    <field name="cout_total_global" optional="hide" string="Coût Total (FCFA)"/>
                 </tree>
             </field>
         </record>
@@ -114,7 +114,7 @@
                                         <field name="date_acquisition"/>
                                         <field name="date_mise_en_service"/>
                                         <field name="valeur_acquisition"
-                                               string="Valeur d'Acquisition (DZD)"/>
+                                               string="Valeur d'Acquisition (FCFA)"/>
                                         <field name="kilometrage_actuel"/>
                                         <field name="chauffeur_actuel_id" readonly="1"/>
                                     </group>
@@ -142,7 +142,7 @@
                                         <field name="type_entretien"/>
                                         <field name="nature_entretien"/>
                                         <field name="date_entretien"/>
-                                        <field name="cout_total" string="Coût (DZD)"/>
+                                        <field name="cout_total" string="Coût (FCFA)"/>
                                         <field name="fournisseur_id"/>
                                         <field name="etat" widget="badge"/>
                                     </tree>
@@ -156,7 +156,7 @@
                                         <field name="date_consommation"/>
                                         <field name="volume_litres"/>
                                         <field name="prix_litre"/>
-                                        <field name="cout_total" string="Coût (DZD)"/>
+                                        <field name="cout_total" string="Coût (FCFA)"/>
                                         <field name="kilometrage_apres" string="Km Après"/>
                                         <field name="consommation_aux_100" string="L/100km"/>
                                     </tree>
@@ -171,7 +171,7 @@
                                         <field name="type_assurance"/>
                                         <field name="date_debut"/>
                                         <field name="date_expiration"/>
-                                        <field name="prime_annuelle" string="Prime (DZD)"/>
+                                        <field name="prime_annuelle" string="Prime (FCFA)"/>
                                         <field name="etat" widget="badge"/>
                                     </tree>
                                 </field>
@@ -185,7 +185,7 @@
                                         <field name="date_prochaine_visite"/>
                                         <field name="organisme_controle"/>
                                         <field name="resultat" widget="badge"/>
-                                        <field name="cout" string="Coût (DZD)"/>
+                                        <field name="cout" string="Coût (FCFA)"/>
                                         <field name="etat" widget="badge"/>
                                     </tree>
                                 </field>
@@ -198,7 +198,7 @@
                                         <field name="date_sinistre"/>
                                         <field name="type_sinistre"/>
                                         <field name="gravite" widget="badge"/>
-                                        <field name="cout_reparation" string="Coût (DZD)"/>
+                                        <field name="cout_reparation" string="Coût (FCFA)"/>
                                         <field name="etat" widget="badge"/>
                                     </tree>
                                 </field>
@@ -207,15 +207,15 @@
                                 <group string="Détail des Coûts d'Exploitation">
                                     <group>
                                         <field name="cout_total_entretiens"
-                                               readonly="1" string="Total Entretiens (DZD)"/>
+                                               readonly="1" string="Total Entretiens (FCFA)"/>
                                         <field name="cout_total_carburant"
-                                               readonly="1" string="Total Carburant (DZD)"/>
+                                               readonly="1" string="Total Carburant (FCFA)"/>
                                         <field name="cout_total_assurances"
-                                               readonly="1" string="Total Assurances (DZD)"/>
+                                               readonly="1" string="Total Assurances (FCFA)"/>
                                     </group>
                                     <group>
                                         <field name="cout_total_global"
-                                               readonly="1" string="COÛT TOTAL GLOBAL (DZD)"/>
+                                               readonly="1" string="COÛT TOTAL GLOBAL (FCFA)"/>
                                         <field name="prochaine_visite_date"
                                                readonly="1" string="Prochaine Visite Technique"/>
                                     </group>

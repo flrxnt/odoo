@@ -113,8 +113,8 @@
                                                 <th>Désignation</th>
                                                 <th>Référence</th>
                                                 <th class="text-end">Qté</th>
-                                                <th class="text-end">P.U. (DZD)</th>
-                                                <th class="text-end">Montant (DZD)</th>
+                                                <th class="text-end">P.U. (FCFA)</th>
+                                                <th class="text-end">Montant (FCFA)</th>
                                             </tr>
                                         </thead>
                                         <tbody>
@@ -136,7 +136,7 @@
                                             <tr class="table-warning">
                                                 <th colspan="4">Total Pièces</th>
                                                 <th class="text-end">
-                                                    <t t-esc="'{:,.2f}'.format(doc.cout_pieces)"/> DZD
+                                                    <t t-esc="'{:,.2f}'.format(doc.cout_pieces)"/> FCFA
                                                 </th>
                                             </tr>
                                         </tfoot>
@@ -155,19 +155,19 @@
                                             <tr>
                                                 <td>Main d'Œuvre</td>
                                                 <td class="text-end">
-                                                    <t t-esc="'{:,.2f}'.format(doc.cout_main_oeuvre)"/> DZD
+                                                    <t t-esc="'{:,.2f}'.format(doc.cout_main_oeuvre)"/> FCFA
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td>Pièces de Rechange</td>
                                                 <td class="text-end">
-                                                    <t t-esc="'{:,.2f}'.format(doc.cout_pieces)"/> DZD
+                                                    <t t-esc="'{:,.2f}'.format(doc.cout_pieces)"/> FCFA
                                                 </td>
                                             </tr>
                                             <tr class="table-warning fw-bold">
                                                 <td>TOTAL ENTRETIEN</td>
                                                 <td class="text-end">
-                                                    <t t-esc="'{:,.2f}'.format(doc.cout_total)"/> DZD
+                                                    <t t-esc="'{:,.2f}'.format(doc.cout_total)"/> FCFA
                                                 </td>
                                             </tr>
                                         </tbody>

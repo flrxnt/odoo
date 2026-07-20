@@ -49,7 +49,7 @@ class ParcVehicule(models.Model):
     date_acquisition = fields.Date(string="Date d'Acquisition")
     date_mise_en_service = fields.Date(string='Date de Mise en Service')
     valeur_acquisition = fields.Float(
-        string="Valeur d'Acquisition (DZD)",
+        string="Valeur d'Acquisition (FCFA)",
     )
 
     # ─── État & Kilométrage ───────────────────────────────────────────────────
@@ -123,19 +123,19 @@ class ParcVehicule(models.Model):
 
     # ─── Champs calculés – coûts ──────────────────────────────────────────────
     cout_total_entretiens = fields.Float(
-        string='Coût Entretiens (DZD)',
+        string='Coût Entretiens (FCFA)',
         compute='_compute_couts', store=True,
     )
     cout_total_carburant = fields.Float(
-        string='Coût Carburant (DZD)',
+        string='Coût Carburant (FCFA)',
         compute='_compute_couts', store=True,
     )
     cout_total_assurances = fields.Float(
-        string='Coût Assurances (DZD)',
+        string='Coût Assurances (FCFA)',
         compute='_compute_couts', store=True,
     )
     cout_total_global = fields.Float(
-        string='Coût Total (DZD)',
+        string='Coût Total (FCFA)',
         compute='_compute_couts', store=True,
     )
 

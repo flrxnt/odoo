@@ -46,12 +46,12 @@ class ParcSinistre(models.Model):
         string='Tiers Impliqués', default=False,
     )
     nombre_blesses = fields.Integer(string='Nombre de Blessés', default=0)
-    cout_reparation = fields.Float(string='Coût de Réparation (DZD)')
+    cout_reparation = fields.Float(string='Coût de Réparation (FCFA)')
     montant_indemnisation = fields.Float(
-        string='Montant Indemnisation Assurance (DZD)',
+        string='Montant Indemnisation Assurance (FCFA)',
     )
     solde_a_charge = fields.Float(
-        string='Solde à Charge Entreprise (DZD)',
+        string='Solde à Charge Entreprise (FCFA)',
         compute='_compute_solde', store=True,
     )
     assurance_id = fields.Many2one(

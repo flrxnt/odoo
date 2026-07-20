@@ -48,13 +48,13 @@ class ParcEntretien(models.Model):
         string='Kilométrage Prochain Entretien (km)',
     )
     description = fields.Text(string='Description des travaux', required=True)
-    cout_main_oeuvre = fields.Float(string="Coût Main d'Œuvre (DZD)")
+    cout_main_oeuvre = fields.Float(string="Coût Main d'Œuvre (FCFA)")
     cout_pieces = fields.Float(
-        string='Coût Pièces (DZD)',
+        string='Coût Pièces (FCFA)',
         compute='_compute_cout_pieces', store=True,
     )
     cout_total = fields.Float(
-        string='Coût Total (DZD)',
+        string='Coût Total (FCFA)',
         compute='_compute_cout_total', store=True,
     )
     fournisseur_id = fields.Many2one(
@@ -144,9 +144,9 @@ class ParcEntretienPiece(models.Model):
     name = fields.Char(string='Désignation', required=True)
     reference_piece = fields.Char(string='Référence')
     quantite = fields.Float(string='Quantité', default=1.0)
-    prix_unitaire = fields.Float(string='Prix Unitaire (DZD)')
+    prix_unitaire = fields.Float(string='Prix Unitaire (FCFA)')
     montant = fields.Float(
-        string='Montant (DZD)',
+        string='Montant (FCFA)',
         compute='_compute_montant', store=True,
     )
 

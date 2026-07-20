@@ -14,8 +14,8 @@
                     <field name="date_consommation"/>
                     <field name="type_carburant"/>
                     <field name="volume_litres" string="Volume (L)"/>
-                    <field name="prix_litre" string="Prix/L (DZD)"/>
-                    <field name="cout_total" string="Coût (DZD)"/>
+                    <field name="prix_litre" string="Prix/L (FCFA)"/>
+                    <field name="cout_total" string="Coût (FCFA)"/>
                     <field name="kilometrage_apres" string="Km Après"/>
                     <field name="consommation_aux_100" string="L/100km"/>
                     <field name="station"/>
@@ -47,7 +47,7 @@
                                 <field name="volume_litres"/>
                                 <field name="prix_litre"/>
                                 <field name="cout_total" readonly="1"
-                                       string="Coût Total (DZD)"/>
+                                       string="Coût Total (FCFA)"/>
                                 <field name="station"/>
                                 <field name="fournisseur_id"/>
                                 <field name="numero_bon"/>

@@ -142,7 +142,7 @@
                                             <tr>
                                                 <td class="fw-bold">Valeur d'Acquisition</td>
                                                 <td>
-                                                    <t t-esc="'{:,.2f}'.format(doc.valeur_acquisition)"/> DZD
+                                                    <t t-esc="'{:,.2f}'.format(doc.valeur_acquisition)"/> FCFA
                                                 </td>
                                             </tr>
                                         </tbody>
@@ -187,20 +187,20 @@
                                         <tbody>
                                             <tr>
                                                 <td class="fw-bold">Total Entretiens</td>
-                                                <td><t t-esc="'{:,.2f}'.format(doc.cout_total_entretiens)"/> DZD</td>
+                                                <td><t t-esc="'{:,.2f}'.format(doc.cout_total_entretiens)"/> FCFA</td>
                                             </tr>
                                             <tr>
                                                 <td class="fw-bold">Total Carburant</td>
-                                                <td><t t-esc="'{:,.2f}'.format(doc.cout_total_carburant)"/> DZD</td>
+                                                <td><t t-esc="'{:,.2f}'.format(doc.cout_total_carburant)"/> FCFA</td>
                                             </tr>
                                             <tr>
                                                 <td class="fw-bold">Total Assurances</td>
-                                                <td><t t-esc="'{:,.2f}'.format(doc.cout_total_assurances)"/> DZD</td>
+                                                <td><t t-esc="'{:,.2f}'.format(doc.cout_total_assurances)"/> FCFA</td>
                                             </tr>
                                             <tr class="table-warning">
                                                 <td class="fw-bold">COÛT TOTAL GLOBAL</td>
                                                 <td class="fw-bold">
-                                                    <t t-esc="'{:,.2f}'.format(doc.cout_total_global)"/> DZD
+                                                    <t t-esc="'{:,.2f}'.format(doc.cout_total_global)"/> FCFA
                                                 </td>
                                             </tr>
                                         </tbody>

@@ -16,7 +16,7 @@
                     <field name="type_assurance"/>
                     <field name="date_debut"/>
                     <field name="date_expiration"/>
-                    <field name="prime_annuelle" string="Prime Annuelle (DZD)"/>
+                    <field name="prime_annuelle" string="Prime Annuelle (FCFA)"/>
                     <field name="jours_avant_expiration" string="Jours restants"/>
                     <field name="etat" widget="badge"
                            decoration-success="etat == 'active'"
@@ -68,10 +68,10 @@
                             <group string="Période &amp; Prime">
                                 <field name="date_debut"/>
                                 <field name="date_expiration"/>
-                                <field name="prime_annuelle" string="Prime Annuelle (DZD)"/>
+                                <field name="prime_annuelle" string="Prime Annuelle (FCFA)"/>
                                 <field name="prime_mensuelle" readonly="1"
-                                       string="Prime Mensuelle (DZD)"/>
-                                <field name="franchise" string="Franchise (DZD)"/>
+                                       string="Prime Mensuelle (FCFA)"/>
+                                <field name="franchise" string="Franchise (FCFA)"/>
                             </group>
                         </group>
                         <group>

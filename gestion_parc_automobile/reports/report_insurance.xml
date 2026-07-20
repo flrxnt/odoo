@@ -89,13 +89,13 @@
                                             <tr>
                                                 <td class="fw-bold">Prime Annuelle</td>
                                                 <td>
-                                                    <t t-esc="'{:,.2f}'.format(doc.prime_annuelle)"/> DZD
+                                                    <t t-esc="'{:,.2f}'.format(doc.prime_annuelle)"/> FCFA
                                                 </td>
                                             </tr>
                                             <tr>
                                                 <td class="fw-bold">Franchise</td>
                                                 <td>
-                                                    <t t-esc="'{:,.2f}'.format(doc.franchise)"/> DZD
+                                                    <t t-esc="'{:,.2f}'.format(doc.franchise)"/> FCFA
                                                 </td>
                                             </tr>
                                             <tr>

@@ -153,13 +153,13 @@ docker compose down -v       # arrêt + suppression des volumes
 
 ## Données de Démonstration
 
-Le module inclut un jeu de données Algérien réaliste :
+Le module inclut un jeu de données Sénégalais réaliste :
 - 4 véhicules (Renault Symbol, Toyota Hilux, Peugeot 308, Ford Transit)
 - 3 chauffeurs
 - 2 affectations actives
 - 3 entretiens (différents états)
 - 3 consommations carburant
-- 3 assurances (Naftal, Alliance Assurances)
+- 3 assurances (Sonam Assurances)
 - 2 visites techniques
 - 1 sinistre avec indemnisation
 

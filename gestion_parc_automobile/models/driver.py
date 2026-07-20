@@ -18,7 +18,7 @@ class ParcChauffeur(models.Model):
     matricule_employe = fields.Char(string='Matricule Employé')
     date_naissance = fields.Date(string='Date de Naissance')
     lieu_naissance = fields.Char(string='Lieu de Naissance')
-    nationalite = fields.Char(string='Nationalité', default='Algérienne')
+    nationalite = fields.Char(string='Nationalité', default='Sénégalaise')
     cin = fields.Char(string='N° CIN')
 
     # ─── Contact ──────────────────────────────────────────────────────────────
